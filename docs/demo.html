@@ -66,11 +66,35 @@
       <video
         controls
         playsinline
-        preload="metadata"
+        preload="auto"
         poster="preview.png"
-        src="demo.mp4"
         aria-label="GrainCheck demonstration with open captions"
       ></video>
+      <p id="loading" role="status">Loading the 3 MB video…</p>
+      <script>
+        // Some static hosts ignore range requests. A local Blob keeps scrubbing available.
+        (async () => {
+          const player = document.querySelector("video");
+          const state = document.getElementById("loading");
+          player.addEventListener("loadedmetadata", () => state.hidden = true);
+          player.addEventListener("error", () => {
+            state.hidden = false;
+            state.textContent = "Playback failed. Use Download MP4 below.";
+          });
+          try {
+            const response = await fetch("demo.mp4");
+            if (!response.ok) throw new Error("Video unavailable");
+            const source = URL.createObjectURL(await response.blob());
+            player.src = source;
+            window.addEventListener("pagehide", e => {
+              if (!e.persisted) URL.revokeObjectURL(source);
+            });
+          } catch {
+            player.src = "demo.mp4";
+          }
+        })();
+      </script>
+      <noscript><style>#loading { display: none; }</style>Use the MP4 download below.</noscript>
       <div class="line">
         <a class="btn primary" href="./">Explore the benchmark</a
         ><a class="btn" href="demo.mp4" download>Download MP4</a>
