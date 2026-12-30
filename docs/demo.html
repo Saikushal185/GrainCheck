@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GrainCheck · Watch the live workflow</title>
+    <meta
+      name="description"
+      content="An 81-second narrated walkthrough of delivery analytics with shared memory and verified SQL."
+    />
+    <link
+      rel="canonical"
+      href="https://saikushal185.github.io/GrainCheck/demo.html"
+    />
+    <meta
+      property="og:image"
+      content="https://saikushal185.github.io/GrainCheck/preview.png"
+    />
+    <meta property="og:title" content="GrainCheck · Watch the workflow" />
+    <meta property="og:type" content="video.other" />
+    <meta
+      property="og:url"
+      content="https://saikushal185.github.io/GrainCheck/demo.html"
+    />
+    <meta
+      property="og:description"
+      content="Can three agents use fewer tokens without confusing a late dispatch with a late delivery?"
+    />
+    <link rel="icon" href="mark.svg" sizes="any" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      video {
+        width: 100%;
+        display: block;
+        background: #0c372f;
+        border-radius: 14px;
+        margin: 20px auto;
+        aspect-ratio: 1440/948;
+      }
+      main.wrap {
+        max-width: 1000px;
+      }
+      .info {
+        font-size: 15px;
+        margin-top: 20px;
+      }
+      .info p {
+        margin: 12px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./"
+          ><img src="mark.svg" width="34" height="34" alt="" />GrainCheck</a
+        >
+        <div class="tools"><a href="./#memory">Open memory lab →</a></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Three agents, one delivery question</h1>
+      <p class="sub">
+        ContextCon · Token efficiency · 1 min 21 sec · Narrated with AI
+      </p>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="preview.png"
+        src="demo.mp4"
+        aria-label="GrainCheck demonstration with open captions"
+      ></video>
+      <div class="line">
+        <a class="btn primary" href="./">Explore the benchmark</a
+        ><a class="btn" href="demo.mp4" download>Download MP4</a>
+      </div>
+      <section class="info">
+        <h2>What the experiment shows</h2>
+        <p>
+          With Meko, three agents used 17,280 model tokens on 54 synthetic
+          delivery questions. They passed 50 before verification and 52 after.
+          Full history used 75,421 tokens and passed 38 before verification and
+          47 after. Keyword search used 17,291 tokens and passed 48 before
+          verification and 51 after.
+        </p>
+        <p>
+          For the 18 shift questions, restoring approved terminology raised
+          checked passes from 6 to 17. A local glossary also passed 17. Compare
+          both in the
+          <a
+            href="https://github.com/Saikushal185/GrainCheck/blob/main/BENCHMARK.md"
+            >results table</a
+          >.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

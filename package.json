@@ -1,0 +1,24 @@
+{
+  "name": "contextcon-graincheck",
+  "version": "1.0.0",
+  "description": "Paired context experiments for delivery analytics agents",
+  "scripts": {
+    "test": "node --test",
+    "bench": "node bench.js",
+    "report": "node report.js",
+    "seed": "node setup.js",
+    "replay": "node replay.js",
+    "start": "node server.js",
+    "approve": "node approve.js",
+    "measure": "node measure.js runs/comparison",
+    "summarize": "node summarize.js runs/comparison"
+  },
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

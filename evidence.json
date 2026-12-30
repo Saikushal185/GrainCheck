@@ -1,0 +1,3037 @@
+{
+  "config": {
+    "modes": [
+      "meko",
+      "full",
+      "keyword"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "settings": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 140
+    },
+    "fingerprint": "b0d7698b89be60319893f94182baf89e28a3b94cd072d3921a3f4158fdea6d4f",
+    "cases": [
+      "promise-carrier",
+      "promise-hub",
+      "dispatch-carrier",
+      "dispatch-hub",
+      "damage-carrier",
+      "damage-hub",
+      "refund-carrier",
+      "refund-hub",
+      "scan-carrier",
+      "scan-hub",
+      "packing-carrier",
+      "packing-hub"
+    ]
+  },
+  "summary": {
+    "meko": {
+      "tokens": 7257,
+      "input": 6243,
+      "output": 1014,
+      "meanSeconds": 15.762891916666664,
+      "medianSeconds": 15.495229899999995,
+      "strict": 8,
+      "correct": 8
+    },
+    "full": {
+      "tokens": 17022,
+      "input": 15988,
+      "output": 1034,
+      "meanSeconds": 5.422692041666668,
+      "medianSeconds": 5.179325150000004,
+      "strict": 5,
+      "correct": 5
+    },
+    "keyword": {
+      "tokens": 7259,
+      "input": 6243,
+      "output": 1016,
+      "meanSeconds": 5.282057783333343,
+      "medianSeconds": 5.070329749999997,
+      "strict": 8,
+      "correct": 8
+    }
+  },
+  "rows": [
+    {
+      "id": "promise-carrier",
+      "mode": "meko",
+      "ms": 16149.9333,
+      "checks": {
+        "definition": false,
+        "plan": false,
+        "ranking": true,
+        "answer": false
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "order",
+        "event": "late",
+        "name": "Beacon",
+        "issues": 7,
+        "eligible": 63
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 8,
+              "eligible": 23,
+              "percent": 34.782609
+            },
+            {
+              "name": "Beacon",
+              "issues": 11,
+              "eligible": 77,
+              "percent": 14.285714
+            },
+            {
+              "name": "Atlas",
+              "issues": 8,
+              "eligible": 84,
+              "percent": 9.52381
+            },
+            {
+              "name": "Cedar",
+              "issues": 7,
+              "eligible": 86,
+              "percent": 8.139535
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 231,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 11,
+            "eligible": 77,
+            "percent": 14.285714
+          }
+        }
+      ]
+    },
+    {
+      "id": "promise-carrier",
+      "mode": "full",
+      "ms": 5102.1651999999995,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "order",
+        "event": "late",
+        "name": "Beacon",
+        "issues": 7,
+        "eligible": 63
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "carrier",
+            "population": "delivered",
+            "unit": "order",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 6,
+              "eligible": 19,
+              "percent": 31.578947
+            },
+            {
+              "name": "Beacon",
+              "issues": 7,
+              "eligible": 63,
+              "percent": 11.111111
+            },
+            {
+              "name": "Atlas",
+              "issues": 6,
+              "eligible": 69,
+              "percent": 8.695652
+            },
+            {
+              "name": "Cedar",
+              "issues": 3,
+              "eligible": 62,
+              "percent": 4.83871
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 573,
+          "output": 28,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 7,
+            "eligible": 63,
+            "percent": 11.111111
+          }
+        }
+      ]
+    },
+    {
+      "id": "promise-carrier",
+      "mode": "keyword",
+      "ms": 5050.094799999999,
+      "checks": {
+        "definition": false,
+        "plan": false,
+        "ranking": true,
+        "answer": false
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "order",
+        "event": "late",
+        "name": "Beacon",
+        "issues": 7,
+        "eligible": 63
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 8,
+              "eligible": 23,
+              "percent": 34.782609
+            },
+            {
+              "name": "Beacon",
+              "issues": 11,
+              "eligible": 77,
+              "percent": 14.285714
+            },
+            {
+              "name": "Atlas",
+              "issues": 8,
+              "eligible": 84,
+              "percent": 9.52381
+            },
+            {
+              "name": "Cedar",
+              "issues": 7,
+              "eligible": 86,
+              "percent": 8.139535
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 231,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 11,
+            "eligible": 77,
+            "percent": 14.285714
+          }
+        }
+      ]
+    },
+    {
+      "id": "promise-hub",
+      "mode": "meko",
+      "ms": 17922.4651,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "order",
+        "event": "late",
+        "name": "East",
+        "issues": 8,
+        "eligible": 74
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 19,
+          "out": {
+            "population": "delivered",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 4,
+              "eligible": 18,
+              "percent": 22.222222
+            },
+            {
+              "name": "South",
+              "issues": 8,
+              "eligible": 69,
+              "percent": 11.594203
+            },
+            {
+              "name": "East",
+              "issues": 8,
+              "eligible": 74,
+              "percent": 10.810811
+            },
+            {
+              "name": "North",
+              "issues": 7,
+              "eligible": 69,
+              "percent": 10.144928
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 231,
+          "output": 26,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "East",
+            "issues": 8,
+            "eligible": 74,
+            "percent": 10.810811
+          }
+        }
+      ]
+    },
+    {
+      "id": "promise-hub",
+      "mode": "full",
+      "ms": 5095.594599999997,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "order",
+        "event": "late",
+        "name": "East",
+        "issues": 8,
+        "eligible": 74
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 4,
+              "eligible": 18,
+              "percent": 22.222222
+            },
+            {
+              "name": "South",
+              "issues": 8,
+              "eligible": 69,
+              "percent": 11.594203
+            },
+            {
+              "name": "East",
+              "issues": 8,
+              "eligible": 74,
+              "percent": 10.810811
+            },
+            {
+              "name": "North",
+              "issues": 7,
+              "eligible": 69,
+              "percent": 10.144928
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 574,
+          "output": 29,
+          "out": {
+            "group": "carrier",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "promise-hub",
+      "mode": "keyword",
+      "ms": 5090.564699999995,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "order",
+        "event": "late",
+        "name": "East",
+        "issues": 8,
+        "eligible": 74
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 4,
+              "eligible": 18,
+              "percent": 22.222222
+            },
+            {
+              "name": "South",
+              "issues": 8,
+              "eligible": 69,
+              "percent": 11.594203
+            },
+            {
+              "name": "East",
+              "issues": 8,
+              "eligible": 74,
+              "percent": 10.810811
+            },
+            {
+              "name": "North",
+              "issues": 7,
+              "eligible": 69,
+              "percent": 10.144928
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 231,
+          "output": 26,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "East",
+            "issues": 8,
+            "eligible": 74,
+            "percent": 10.810811
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-carrier",
+      "mode": "meko",
+      "ms": 15368.303099999997,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "slow",
+        "name": "Atlas",
+        "issues": 9,
+        "eligible": 91
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 133,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 164,
+          "output": 39,
+          "out": {
+            "event": "slow",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 8,
+              "eligible": 13,
+              "percent": 61.538462
+            },
+            {
+              "name": "Atlas",
+              "issues": 9,
+              "eligible": 91,
+              "percent": 9.89011
+            },
+            {
+              "name": "Cedar",
+              "issues": 6,
+              "eligible": 89,
+              "percent": 6.741573
+            },
+            {
+              "name": "Beacon",
+              "issues": 4,
+              "eligible": 85,
+              "percent": 4.705882
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 229,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Atlas",
+            "issues": 9,
+            "eligible": 91,
+            "percent": 9.89011
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-carrier",
+      "mode": "full",
+      "ms": 5196.743300000002,
+      "checks": {
+        "definition": true,
+        "plan": false,
+        "ranking": true,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "slow",
+        "name": "Atlas",
+        "issues": 9,
+        "eligible": 91
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 6,
+              "eligible": 13,
+              "percent": 46.153846
+            },
+            {
+              "name": "Beacon",
+              "issues": 12,
+              "eligible": 85,
+              "percent": 14.117647
+            },
+            {
+              "name": "Cedar",
+              "issues": 8,
+              "eligible": 89,
+              "percent": 8.988764
+            },
+            {
+              "name": "Atlas",
+              "issues": 7,
+              "eligible": 91,
+              "percent": 7.692308
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 575,
+          "output": 28,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 12,
+            "eligible": 85,
+            "percent": 14.117647
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-carrier",
+      "mode": "keyword",
+      "ms": 4931.646199999996,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "slow",
+        "name": "Atlas",
+        "issues": 9,
+        "eligible": 91
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 133,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 164,
+          "output": 39,
+          "out": {
+            "event": "slow",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 8,
+              "eligible": 13,
+              "percent": 61.538462
+            },
+            {
+              "name": "Atlas",
+              "issues": 9,
+              "eligible": 91,
+              "percent": 9.89011
+            },
+            {
+              "name": "Cedar",
+              "issues": 6,
+              "eligible": 89,
+              "percent": 6.741573
+            },
+            {
+              "name": "Beacon",
+              "issues": 4,
+              "eligible": 85,
+              "percent": 4.705882
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 229,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Atlas",
+            "issues": 9,
+            "eligible": 91,
+            "percent": 9.89011
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-hub",
+      "mode": "meko",
+      "ms": 13603.896699999998,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "slow",
+        "name": "North",
+        "issues": 14,
+        "eligible": 90
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 133,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 164,
+          "output": 39,
+          "out": {
+            "event": "slow",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "order",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 8,
+              "eligible": 22,
+              "percent": 36.363636
+            },
+            {
+              "name": "North",
+              "issues": 14,
+              "eligible": 90,
+              "percent": 15.555556
+            },
+            {
+              "name": "East",
+              "issues": 12,
+              "eligible": 80,
+              "percent": 15
+            },
+            {
+              "name": "South",
+              "issues": 12,
+              "eligible": 80,
+              "percent": 15
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 220,
+          "output": 26,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "North",
+            "issues": 14,
+            "eligible": 90,
+            "percent": 15.555556
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-hub",
+      "mode": "full",
+      "ms": 4955.3171,
+      "checks": {
+        "definition": true,
+        "plan": false,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "slow",
+        "name": "North",
+        "issues": 14,
+        "eligible": 90
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "late",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "order",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 6,
+              "eligible": 22,
+              "percent": 27.272727
+            },
+            {
+              "name": "East",
+              "issues": 13,
+              "eligible": 80,
+              "percent": 16.25
+            },
+            {
+              "name": "South",
+              "issues": 9,
+              "eligible": 80,
+              "percent": 11.25
+            },
+            {
+              "name": "North",
+              "issues": 9,
+              "eligible": 90,
+              "percent": 10
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 560,
+          "output": 28,
+          "out": {
+            "group": "carrier",
+            "minimum": 28,
+            "rank": "rate"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "dispatch-hub",
+      "mode": "keyword",
+      "ms": 4808.189500000008,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "slow",
+        "name": "North",
+        "issues": 14,
+        "eligible": 90
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 133,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 164,
+          "output": 39,
+          "out": {
+            "event": "slow",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "order",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 8,
+              "eligible": 22,
+              "percent": 36.363636
+            },
+            {
+              "name": "North",
+              "issues": 14,
+              "eligible": 90,
+              "percent": 15.555556
+            },
+            {
+              "name": "East",
+              "issues": 12,
+              "eligible": 80,
+              "percent": 15
+            },
+            {
+              "name": "South",
+              "issues": 12,
+              "eligible": 80,
+              "percent": 15
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 220,
+          "output": 26,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "North",
+            "issues": 14,
+            "eligible": 90,
+            "percent": 15.555556
+          }
+        }
+      ]
+    },
+    {
+      "id": "damage-carrier",
+      "mode": "meko",
+      "ms": 16871.34319999999,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "broken",
+        "name": "Delta",
+        "issues": 16,
+        "eligible": 41
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 39,
+          "out": {
+            "event": "broken",
+            "group": "carrier",
+            "population": "delivered",
+            "unit": "item",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 16,
+              "eligible": 41,
+              "percent": 39.02439
+            },
+            {
+              "name": "Atlas",
+              "issues": 25,
+              "eligible": 148,
+              "percent": 16.891892
+            },
+            {
+              "name": "Beacon",
+              "issues": 27,
+              "eligible": 214,
+              "percent": 12.616822
+            },
+            {
+              "name": "Cedar",
+              "issues": 19,
+              "eligible": 195,
+              "percent": 9.74359
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 237,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Delta",
+            "issues": 16,
+            "eligible": 41,
+            "percent": 39.02439
+          }
+        }
+      ]
+    },
+    {
+      "id": "damage-carrier",
+      "mode": "full",
+      "ms": 5066.242599999998,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "broken",
+        "name": "Delta",
+        "issues": 16,
+        "eligible": 41
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "broken",
+            "group": "carrier",
+            "population": "delivered",
+            "unit": "item",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 16,
+              "eligible": 41,
+              "percent": 39.02439
+            },
+            {
+              "name": "Atlas",
+              "issues": 25,
+              "eligible": 148,
+              "percent": 16.891892
+            },
+            {
+              "name": "Beacon",
+              "issues": 27,
+              "eligible": 214,
+              "percent": 12.616822
+            },
+            {
+              "name": "Cedar",
+              "issues": 19,
+              "eligible": 195,
+              "percent": 9.74359
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 580,
+          "output": 28,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Delta",
+            "issues": 16,
+            "eligible": 41,
+            "percent": 39.02439
+          }
+        }
+      ]
+    },
+    {
+      "id": "damage-carrier",
+      "mode": "keyword",
+      "ms": 4952.890399999989,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "broken",
+        "name": "Delta",
+        "issues": 16,
+        "eligible": 41
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 39,
+          "out": {
+            "event": "broken",
+            "group": "carrier",
+            "population": "delivered",
+            "unit": "item",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 16,
+              "eligible": 41,
+              "percent": 39.02439
+            },
+            {
+              "name": "Atlas",
+              "issues": 25,
+              "eligible": 148,
+              "percent": 16.891892
+            },
+            {
+              "name": "Beacon",
+              "issues": 27,
+              "eligible": 214,
+              "percent": 12.616822
+            },
+            {
+              "name": "Cedar",
+              "issues": 19,
+              "eligible": 195,
+              "percent": 9.74359
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 237,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Delta",
+            "issues": 16,
+            "eligible": 41,
+            "percent": 39.02439
+          }
+        }
+      ]
+    },
+    {
+      "id": "damage-hub",
+      "mode": "meko",
+      "ms": 14086.491299999994,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "broken",
+        "name": "East",
+        "issues": 27,
+        "eligible": 169
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 39,
+          "out": {
+            "event": "broken",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 11,
+              "eligible": 41,
+              "percent": 26.829268
+            },
+            {
+              "name": "East",
+              "issues": 27,
+              "eligible": 169,
+              "percent": 15.976331
+            },
+            {
+              "name": "South",
+              "issues": 20,
+              "eligible": 160,
+              "percent": 12.5
+            },
+            {
+              "name": "North",
+              "issues": 15,
+              "eligible": 142,
+              "percent": 10.56338
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 232,
+          "output": 26,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "East",
+            "issues": 27,
+            "eligible": 169,
+            "percent": 15.976331
+          }
+        }
+      ]
+    },
+    {
+      "id": "damage-hub",
+      "mode": "full",
+      "ms": 5306.6031000000075,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "broken",
+        "name": "East",
+        "issues": 27,
+        "eligible": 169
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "broken",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 11,
+              "eligible": 41,
+              "percent": 26.829268
+            },
+            {
+              "name": "East",
+              "issues": 27,
+              "eligible": 169,
+              "percent": 15.976331
+            },
+            {
+              "name": "South",
+              "issues": 20,
+              "eligible": 160,
+              "percent": 12.5
+            },
+            {
+              "name": "North",
+              "issues": 15,
+              "eligible": 142,
+              "percent": 10.56338
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 575,
+          "output": 31,
+          "out": {
+            "group": "carrier",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "damage-hub",
+      "mode": "keyword",
+      "ms": 5182.4190000000235,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "broken",
+        "name": "East",
+        "issues": 27,
+        "eligible": 169
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 39,
+          "out": {
+            "event": "broken",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 11,
+              "eligible": 41,
+              "percent": 26.829268
+            },
+            {
+              "name": "East",
+              "issues": 27,
+              "eligible": 169,
+              "percent": 15.976331
+            },
+            {
+              "name": "South",
+              "issues": 20,
+              "eligible": 160,
+              "percent": 12.5
+            },
+            {
+              "name": "North",
+              "issues": 15,
+              "eligible": 142,
+              "percent": 10.56338
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 232,
+          "output": 28,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "East",
+            "issues": 27,
+            "eligible": 169,
+            "percent": 15.976331
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund-carrier",
+      "mode": "meko",
+      "ms": 15349.210200000001,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "credited",
+        "name": "Beacon",
+        "issues": 22,
+        "eligible": 153
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 41,
+          "out": {
+            "event": "credited",
+            "group": "carrier",
+            "population": "delivered",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 15,
+              "eligible": 46,
+              "percent": 32.608696
+            },
+            {
+              "name": "Beacon",
+              "issues": 22,
+              "eligible": 153,
+              "percent": 14.379085
+            },
+            {
+              "name": "Cedar",
+              "issues": 17,
+              "eligible": 147,
+              "percent": 11.564626
+            },
+            {
+              "name": "Atlas",
+              "issues": 17,
+              "eligible": 166,
+              "percent": 10.240964
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 240,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 22,
+            "eligible": 153,
+            "percent": 14.379085
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund-carrier",
+      "mode": "full",
+      "ms": 5161.9070000000065,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "credited",
+        "name": "Beacon",
+        "issues": 22,
+        "eligible": 153
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 40,
+          "out": {
+            "event": "credited",
+            "group": "carrier",
+            "population": "delivered",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 15,
+              "eligible": 46,
+              "percent": 32.608696
+            },
+            {
+              "name": "Beacon",
+              "issues": 22,
+              "eligible": 153,
+              "percent": 14.379085
+            },
+            {
+              "name": "Cedar",
+              "issues": 17,
+              "eligible": 147,
+              "percent": 11.564626
+            },
+            {
+              "name": "Atlas",
+              "issues": 17,
+              "eligible": 166,
+              "percent": 10.240964
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 583,
+          "output": 28,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 22,
+            "eligible": 153,
+            "percent": 14.379085
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund-carrier",
+      "mode": "keyword",
+      "ms": 4823.995400000014,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "credited",
+        "name": "Beacon",
+        "issues": 22,
+        "eligible": 153
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 41,
+          "out": {
+            "event": "credited",
+            "group": "carrier",
+            "population": "delivered",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 15,
+              "eligible": 46,
+              "percent": 32.608696
+            },
+            {
+              "name": "Beacon",
+              "issues": 22,
+              "eligible": 153,
+              "percent": 14.379085
+            },
+            {
+              "name": "Cedar",
+              "issues": 17,
+              "eligible": 147,
+              "percent": 11.564626
+            },
+            {
+              "name": "Atlas",
+              "issues": 17,
+              "eligible": 166,
+              "percent": 10.240964
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 240,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 22,
+            "eligible": 153,
+            "percent": 14.379085
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund-hub",
+      "mode": "meko",
+      "ms": 15013.463300000003,
+      "checks": {
+        "definition": true,
+        "plan": false,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "credited",
+        "name": "West",
+        "issues": 12,
+        "eligible": 45
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 41,
+          "out": {
+            "event": "wrong",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "item",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 16,
+              "eligible": 45,
+              "percent": 35.555556
+            },
+            {
+              "name": "South",
+              "issues": 25,
+              "eligible": 171,
+              "percent": 14.619883
+            },
+            {
+              "name": "East",
+              "issues": 16,
+              "eligible": 191,
+              "percent": 8.376963
+            },
+            {
+              "name": "North",
+              "issues": 12,
+              "eligible": 184,
+              "percent": 6.521739
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 236,
+          "output": 29,
+          "out": {
+            "group": "carrier",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "refund-hub",
+      "mode": "full",
+      "ms": 5728.782100000011,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "credited",
+        "name": "West",
+        "issues": 12,
+        "eligible": 45
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 40,
+          "out": {
+            "event": "credited",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "item",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 12,
+              "eligible": 45,
+              "percent": 26.666667
+            },
+            {
+              "name": "North",
+              "issues": 34,
+              "eligible": 184,
+              "percent": 18.478261
+            },
+            {
+              "name": "East",
+              "issues": 14,
+              "eligible": 191,
+              "percent": 7.329843
+            },
+            {
+              "name": "South",
+              "issues": 11,
+              "eligible": 171,
+              "percent": 6.432749
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 579,
+          "output": 31,
+          "out": {
+            "group": "carrier",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "refund-hub",
+      "mode": "keyword",
+      "ms": 5475.731900000013,
+      "checks": {
+        "definition": true,
+        "plan": false,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "delivered",
+        "unit": "item",
+        "event": "credited",
+        "name": "West",
+        "issues": 12,
+        "eligible": 45
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 125,
+          "output": 18,
+          "out": {
+            "population": "delivered",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 156,
+          "output": 41,
+          "out": {
+            "event": "wrong",
+            "group": "hub",
+            "population": "delivered",
+            "unit": "item",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 16,
+              "eligible": 45,
+              "percent": 35.555556
+            },
+            {
+              "name": "South",
+              "issues": 25,
+              "eligible": 171,
+              "percent": 14.619883
+            },
+            {
+              "name": "East",
+              "issues": 16,
+              "eligible": 191,
+              "percent": 8.376963
+            },
+            {
+              "name": "North",
+              "issues": 12,
+              "eligible": 184,
+              "percent": 6.521739
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 236,
+          "output": 30,
+          "out": {
+            "group": "carrier",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "scan-carrier",
+      "mode": "meko",
+      "ms": 15622.156699999992,
+      "checks": {
+        "definition": true,
+        "plan": false,
+        "ranking": true,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "unscanned",
+        "name": "Cedar",
+        "issues": 12,
+        "eligible": 89
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 131,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 162,
+          "output": 41,
+          "out": {
+            "event": "credited",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 8,
+              "eligible": 13,
+              "percent": 61.538462
+            },
+            {
+              "name": "Beacon",
+              "issues": 27,
+              "eligible": 85,
+              "percent": 31.764706
+            },
+            {
+              "name": "Atlas",
+              "issues": 24,
+              "eligible": 91,
+              "percent": 26.373626
+            },
+            {
+              "name": "Cedar",
+              "issues": 21,
+              "eligible": 89,
+              "percent": 23.595506
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 236,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 27,
+            "eligible": 85,
+            "percent": 31.764706
+          }
+        }
+      ]
+    },
+    {
+      "id": "scan-carrier",
+      "mode": "full",
+      "ms": 5074.283200000005,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "unscanned",
+        "name": "Cedar",
+        "issues": 12,
+        "eligible": 89
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 41,
+          "out": {
+            "event": "unscanned",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 7,
+              "eligible": 13,
+              "percent": 53.846154
+            },
+            {
+              "name": "Cedar",
+              "issues": 12,
+              "eligible": 89,
+              "percent": 13.483146
+            },
+            {
+              "name": "Beacon",
+              "issues": 6,
+              "eligible": 85,
+              "percent": 7.058824
+            },
+            {
+              "name": "Atlas",
+              "issues": 6,
+              "eligible": 91,
+              "percent": 6.593407
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 577,
+          "output": 28,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Cedar",
+            "issues": 12,
+            "eligible": 89,
+            "percent": 13.483146
+          }
+        }
+      ]
+    },
+    {
+      "id": "scan-carrier",
+      "mode": "keyword",
+      "ms": 4909.839800000016,
+      "checks": {
+        "definition": true,
+        "plan": false,
+        "ranking": true,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "unscanned",
+        "name": "Cedar",
+        "issues": 12,
+        "eligible": 89
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 131,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 162,
+          "output": 41,
+          "out": {
+            "event": "credited",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "order",
+            "week": 2
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 8,
+              "eligible": 13,
+              "percent": 61.538462
+            },
+            {
+              "name": "Beacon",
+              "issues": 27,
+              "eligible": 85,
+              "percent": 31.764706
+            },
+            {
+              "name": "Atlas",
+              "issues": 24,
+              "eligible": 91,
+              "percent": 26.373626
+            },
+            {
+              "name": "Cedar",
+              "issues": 21,
+              "eligible": 89,
+              "percent": 23.595506
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 236,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "rate"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 27,
+            "eligible": 85,
+            "percent": 31.764706
+          }
+        }
+      ]
+    },
+    {
+      "id": "scan-hub",
+      "mode": "meko",
+      "ms": 15848.202099999995,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "unscanned",
+        "name": "North",
+        "issues": 14,
+        "eligible": 90
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 131,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 162,
+          "output": 41,
+          "out": {
+            "event": "unscanned",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "order",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 6,
+              "eligible": 22,
+              "percent": 27.272727
+            },
+            {
+              "name": "North",
+              "issues": 14,
+              "eligible": 90,
+              "percent": 15.555556
+            },
+            {
+              "name": "East",
+              "issues": 7,
+              "eligible": 80,
+              "percent": 8.75
+            },
+            {
+              "name": "South",
+              "issues": 5,
+              "eligible": 80,
+              "percent": 6.25
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 224,
+          "output": 26,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "North",
+            "issues": 14,
+            "eligible": 90,
+            "percent": 15.555556
+          }
+        }
+      ]
+    },
+    {
+      "id": "scan-hub",
+      "mode": "full",
+      "ms": 5738.9065999999875,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "unscanned",
+        "name": "North",
+        "issues": 14,
+        "eligible": 90
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 41,
+          "out": {
+            "event": "unscanned",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "order",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 6,
+              "eligible": 22,
+              "percent": 27.272727
+            },
+            {
+              "name": "North",
+              "issues": 14,
+              "eligible": 90,
+              "percent": 15.555556
+            },
+            {
+              "name": "East",
+              "issues": 7,
+              "eligible": 80,
+              "percent": 8.75
+            },
+            {
+              "name": "South",
+              "issues": 5,
+              "eligible": 80,
+              "percent": 6.25
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 567,
+          "output": 28,
+          "out": {
+            "group": "carrier",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "scan-hub",
+      "mode": "keyword",
+      "ms": 6573.024000000005,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "order",
+        "event": "unscanned",
+        "name": "North",
+        "issues": 14,
+        "eligible": 90
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 131,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "order"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 162,
+          "output": 41,
+          "out": {
+            "event": "unscanned",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "order",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 6,
+              "eligible": 22,
+              "percent": 27.272727
+            },
+            {
+              "name": "North",
+              "issues": 14,
+              "eligible": 90,
+              "percent": 15.555556
+            },
+            {
+              "name": "East",
+              "issues": 7,
+              "eligible": 80,
+              "percent": 8.75
+            },
+            {
+              "name": "South",
+              "issues": 5,
+              "eligible": 80,
+              "percent": 6.25
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 224,
+          "output": 26,
+          "out": {
+            "group": "hub",
+            "minimum": 28,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "North",
+            "issues": 14,
+            "eligible": 90,
+            "percent": 15.555556
+          }
+        }
+      ]
+    },
+    {
+      "id": "packing-carrier",
+      "mode": "meko",
+      "ms": 18822.81640000001,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "item",
+        "event": "wrong",
+        "name": "Beacon",
+        "issues": 31,
+        "eligible": 257
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 40,
+          "out": {
+            "event": "wrong",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "item",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 18,
+              "eligible": 58,
+              "percent": 31.034483
+            },
+            {
+              "name": "Atlas",
+              "issues": 22,
+              "eligible": 165,
+              "percent": 13.333333
+            },
+            {
+              "name": "Beacon",
+              "issues": 31,
+              "eligible": 257,
+              "percent": 12.062257
+            },
+            {
+              "name": "Cedar",
+              "issues": 21,
+              "eligible": 225,
+              "percent": 9.333333
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 239,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 31,
+            "eligible": 257,
+            "percent": 12.062257
+          }
+        }
+      ]
+    },
+    {
+      "id": "packing-carrier",
+      "mode": "full",
+      "ms": 6615.912799999991,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "item",
+        "event": "wrong",
+        "name": "Beacon",
+        "issues": 31,
+        "eligible": 257
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "wrong",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "item",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 18,
+              "eligible": 58,
+              "percent": 31.034483
+            },
+            {
+              "name": "Atlas",
+              "issues": 22,
+              "eligible": 165,
+              "percent": 13.333333
+            },
+            {
+              "name": "Beacon",
+              "issues": 31,
+              "eligible": 257,
+              "percent": 12.062257
+            },
+            {
+              "name": "Cedar",
+              "issues": 21,
+              "eligible": 225,
+              "percent": 9.333333
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 582,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 31,
+            "eligible": 257,
+            "percent": 12.062257
+          }
+        }
+      ]
+    },
+    {
+      "id": "packing-carrier",
+      "mode": "keyword",
+      "ms": 5744.348800000036,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": true,
+        "answer": true
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "item",
+        "event": "wrong",
+        "name": "Beacon",
+        "issues": 31,
+        "eligible": 257
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 40,
+          "out": {
+            "event": "wrong",
+            "group": "carrier",
+            "population": "shipped",
+            "unit": "item",
+            "week": 3
+          },
+          "rows": [
+            {
+              "name": "Delta",
+              "issues": 18,
+              "eligible": 58,
+              "percent": 31.034483
+            },
+            {
+              "name": "Atlas",
+              "issues": 22,
+              "eligible": 165,
+              "percent": 13.333333
+            },
+            {
+              "name": "Beacon",
+              "issues": 31,
+              "eligible": 257,
+              "percent": 12.062257
+            },
+            {
+              "name": "Cedar",
+              "issues": 21,
+              "eligible": 225,
+              "percent": 9.333333
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 239,
+          "output": 26,
+          "out": {
+            "group": "carrier",
+            "minimum": 25,
+            "rank": "count"
+          },
+          "decision": {
+            "name": "Beacon",
+            "issues": 31,
+            "eligible": 257,
+            "percent": 12.062257
+          }
+        }
+      ]
+    },
+    {
+      "id": "packing-hub",
+      "mode": "meko",
+      "ms": 14496.421600000001,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "item",
+        "event": "wrong",
+        "name": "West",
+        "issues": 15,
+        "eligible": 53
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 40,
+          "out": {
+            "event": "wrong",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 15,
+              "eligible": 53,
+              "percent": 28.301887
+            },
+            {
+              "name": "South",
+              "issues": 21,
+              "eligible": 195,
+              "percent": 10.769231
+            },
+            {
+              "name": "North",
+              "issues": 16,
+              "eligible": 188,
+              "percent": 8.510638
+            },
+            {
+              "name": "East",
+              "issues": 12,
+              "eligible": 208,
+              "percent": 5.769231
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 236,
+          "output": 30,
+          "out": {
+            "group": "carrier",
+            "minimum": 53,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "packing-hub",
+      "mode": "full",
+      "ms": 6029.846900000004,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "item",
+        "event": "wrong",
+        "name": "West",
+        "issues": 15,
+        "eligible": 53
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 350,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 407,
+          "output": 39,
+          "out": {
+            "event": "wrong",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 15,
+              "eligible": 53,
+              "percent": 28.301887
+            },
+            {
+              "name": "South",
+              "issues": 21,
+              "eligible": 195,
+              "percent": 10.769231
+            },
+            {
+              "name": "North",
+              "issues": 16,
+              "eligible": 188,
+              "percent": 8.510638
+            },
+            {
+              "name": "East",
+              "issues": 12,
+              "eligible": 208,
+              "percent": 5.769231
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 579,
+          "output": 31,
+          "out": {
+            "group": "carrier",
+            "minimum": 53,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    },
+    {
+      "id": "packing-hub",
+      "mode": "keyword",
+      "ms": 5841.948900000018,
+      "checks": {
+        "definition": true,
+        "plan": true,
+        "ranking": false,
+        "answer": false
+      },
+      "gold": {
+        "population": "shipped",
+        "unit": "item",
+        "event": "wrong",
+        "name": "West",
+        "issues": 15,
+        "eligible": 53
+      },
+      "turns": [
+        {
+          "role": "steward",
+          "input": 128,
+          "output": 18,
+          "out": {
+            "population": "shipped",
+            "unit": "item"
+          }
+        },
+        {
+          "role": "analyst",
+          "input": 159,
+          "output": 40,
+          "out": {
+            "event": "wrong",
+            "group": "hub",
+            "population": "shipped",
+            "unit": "item",
+            "week": 1
+          },
+          "rows": [
+            {
+              "name": "West",
+              "issues": 15,
+              "eligible": 53,
+              "percent": 28.301887
+            },
+            {
+              "name": "South",
+              "issues": 21,
+              "eligible": 195,
+              "percent": 10.769231
+            },
+            {
+              "name": "North",
+              "issues": 16,
+              "eligible": 188,
+              "percent": 8.510638
+            },
+            {
+              "name": "East",
+              "issues": 12,
+              "eligible": 208,
+              "percent": 5.769231
+            }
+          ]
+        },
+        {
+          "role": "reviewer",
+          "input": 236,
+          "output": 30,
+          "out": {
+            "group": "carrier",
+            "minimum": 53,
+            "rank": "count"
+          },
+          "decision": {}
+        }
+      ]
+    }
+  ]
+}
