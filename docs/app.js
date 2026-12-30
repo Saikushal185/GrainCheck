@@ -544,7 +544,7 @@ document.addEventListener("click", (e) => {
     case "about":
       show(
         "Data & privacy",
-        `<div class="info"><p>This demonstration uses synthetic orders. The public dashboard loads local assets and recorded results. It sets no cookies and uses no analytics or browser storage. GitHub Pages hosts the public site.</p>
+        `<div class="info"><p>This demonstration uses synthetic orders. The public dashboard loads local assets and recorded results. It sets no cookies and uses no analytics or browser storage. ChatGPT Sites hosts the public replay.</p>
  <h3>Local execution</h3><p>Live runs call Ollama on your computer. Meko runs also persist synthetic prompts, decisions and token counts in the configured datapack. Manage these in <a href="https://cloud.mekodata.ai/">Meko Cloud</a>. Replay and CSV export run in this tab.</p><h3>Use and questions</h3><p>For evaluation only. Review the <a href="${repo}">repository</a> and contact the maintainer through <a href="${repo}/issues">GitHub issues</a>. Keep credentials and personal information out of public reports.</p></div>`,
       );
       break;

@@ -4,7 +4,7 @@
 
 A query can run perfectly and still measure the wrong event. GrainCheck shows how context changes the metric three analytics agents choose, which orders they count, and how many tokens they spend.
 
-[Open the dashboard](https://saikushal185.github.io/GrainCheck/) · [Watch the narrated demo](https://saikushal185.github.io/GrainCheck/demo.html) · [Explore the memory experiment](https://saikushal185.github.io/GrainCheck/#memory) · [See all results](BENCHMARK.md)
+[Open the dashboard](https://graincheck-contextcon.normalislet4096.chatgpt.site/) · [Watch the narrated demo](https://graincheck-contextcon.normalislet4096.chatgpt.site/demo.html) · [Explore the memory experiment](https://graincheck-contextcon.normalislet4096.chatgpt.site/#memory) · [See all results](BENCHMARK.md)
 
 ![GrainCheck comparing model tokens, checked passes and latency](docs/preview.png)
 
@@ -22,7 +22,7 @@ On 54 synthetic questions, Meko used **77.1% fewer model tokens** than full hist
 
 ### Try a shift handoff
 
-Open the [memory lab](https://saikushal185.github.io/GrainCheck/#memory). In an earlier session a synthetic shift lead defined “Quiet lane” as a missing carrier scan. A later steward retrieves that definition with a different agent identity. The note contains no winner or counts. In week 2, policy search alone chose Atlas for slow handoffs. With the note, the analyst found **12 unscanned shipments out of 89 for Cedar**. Switch to week 3 to see two different events produce the same numeric answer.
+Open the [memory lab](https://graincheck-contextcon.normalislet4096.chatgpt.site/#memory). In an earlier session a synthetic shift lead defined “Quiet lane” as a missing carrier scan. A later steward retrieves that definition with a different agent identity. The note contains no winner or counts. In week 2, policy search alone chose Atlas for slow handoffs. With the note, the analyst found **12 unscanned shipments out of 89 for Cedar**. Switch to week 3 to see two different events produce the same numeric answer.
 
 Across 18 shift questions, checked passes rose from **6 without the prior note to 17 with it**. Local keyword search with the same glossary also passed 17. This measures the value of a shared definition. It does not establish that a particular retrieval algorithm is superior.
 
