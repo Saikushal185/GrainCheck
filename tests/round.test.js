@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { suite, digest, conditions, contracts, corrections } from "./suite.js";
-import { reconcile } from "./audit.js";
-import { oracle } from "./cases.js";
-import { parseFilters, execute } from "./engine.js";
-const publicRun = JSON.parse(readFileSync("docs/benchmark.json"));
+import { suite, digest, conditions, contracts, corrections } from "../src/suite.js";
+import { reconcile } from "../src/audit.js";
+import { oracle } from "../src/cases.js";
+import { parseFilters, execute } from "../src/engine.js";
+const publicRun = JSON.parse(readFileSync(new URL("../docs/data/benchmark.json", import.meta.url)));
 test("54 unique cases, each with explicit filters and a valid independent answer", () => {
   assert.equal(new Set(suite.map((x) => x.id)).size, 54);
   assert.equal(suite.filter((t) => t.alias).length, 18);

@@ -4,9 +4,9 @@
 
 A query can run perfectly and still measure the wrong event. GrainCheck shows how context changes the metric three analytics agents choose, which orders they count, and how many tokens they spend.
 
-[Open the dashboard](https://graincheck-contextcon.normalislet4096.chatgpt.site/) · [Watch the narrated demo](https://graincheck-contextcon.normalislet4096.chatgpt.site/demo.html) · [Explore the memory experiment](https://graincheck-contextcon.normalislet4096.chatgpt.site/#memory) · [See all results](BENCHMARK.md)
+[Open the dashboard](https://graincheck.pages.dev/) · [Watch the narrated demo](https://graincheck.pages.dev/demo) · [Explore the memory experiment](https://graincheck.pages.dev/#memory) · [See all results](reports/BENCHMARK.md)
 
-![GrainCheck comparing model tokens, checked passes and latency](docs/preview.png)
+![GrainCheck comparing model tokens, checked passes and latency](docs/assets/preview.png)
 
 ## What changed
 
@@ -22,7 +22,7 @@ On 54 synthetic questions, Meko used **77.1% fewer model tokens** than full hist
 
 ### Try a shift handoff
 
-Open the [memory lab](https://graincheck-contextcon.normalislet4096.chatgpt.site/#memory). In an earlier session a synthetic shift lead defined “Quiet lane” as a missing carrier scan. A later steward retrieves that definition with a different agent identity. The note contains no winner or counts. In week 2, policy search alone chose Atlas for slow handoffs. With the note, the analyst found **12 unscanned shipments out of 89 for Cedar**. Switch to week 3 to see two different events produce the same numeric answer.
+Open the [memory lab](https://graincheck.pages.dev/#memory). In an earlier session a synthetic shift lead defined “Quiet lane” as a missing carrier scan. A later steward retrieves that definition with a different agent identity. The note contains no winner or counts. In week 2, policy search alone chose Atlas for slow handoffs. With the note, the analyst found **12 unscanned shipments out of 89 for Cedar**. Switch to week 3 to see two different events produce the same numeric answer.
 
 Across 18 shift questions, checked passes rose from **6 without the prior note to 17 with it**. Local keyword search with the same glossary also passed 17. This measures the value of a shared definition. It does not establish that a particular retrieval algorithm is superior.
 
@@ -52,7 +52,7 @@ The first command creates or reuses a private, owned datapack named `contextcon-
 
 ### Reproduce the comparison
 
-With Ollama and Meko configured, run `npm run measure` followed by `npm run summarize`. The first command resumes completed results in `runs/comparison` only when the input, model and code fingerprints agree. Use `node measure.js runs/another` and `node summarize.js runs/another` for a fresh sample. The second command rebuilds the report and public evidence, checking receipt counts, memory IDs and distinct sessions. Use an isolated checkout when replacing the published sample. If a network call fails, rerun the measurement command. Successful cases are retained. Transient attempts are outside completed-run timings.
+With Ollama and Meko configured, run `npm run measure` followed by `npm run summarize`. The first command resumes completed results in `runs/comparison` only when the input, model and code fingerprints agree. Use `node scripts/measure.js runs/another` and `node scripts/summarize.js runs/another` for a fresh sample. The second command rebuilds the report and public evidence, checking receipt counts, memory IDs and distinct sessions. Use an isolated checkout when replacing the published sample. If a network call fails, rerun the measurement command. Successful cases are retained. Transient attempts are outside completed-run timings.
 
 ## Method
 
@@ -63,17 +63,23 @@ With Ollama and Meko configured, run `npm run measure` followed by `npm run summ
 
 The full-history condition carries all six policies, six glossary entries and the preceding decisions and results. The local control uses exact-phrase and word-overlap search. Meko uses hybrid knowledge search on the requested phrase or a prior approved memory for a shift term. Shift terms and search phrases are supplied as structured case metadata. A pinned conversation and memory ID scope each shift lookup. The experiment tests reuse of an explicit correction, not discovery of unknown aliases. Subsequent roles receive compact handoffs in process. Three model calls are recorded against a new Meko conversation with token tracking. Logging overlaps inference. [Meko tool reference](https://docs.mekodata.ai/reference/mcp-server/)
 
-The [published evidence](docs/benchmark.json) includes 54 full-history runs, 54 keyword runs, 54 Meko runs and 18 Meko runs with memory withheld. We rotate method order, use a fixed seed and temperature zero, and count model-reported input plus output tokens. One warm-up, indexing, signoff and initial connection are excluded. Model API spend was zero with local inference. Hardware, power and service quota are separate. These templated questions form a development set with one completed run per condition. Results can vary by model build, hardware, retrieval and network.
+The [published evidence](docs/data/benchmark.json) includes 54 full-history runs, 54 keyword runs, 54 Meko runs and 18 Meko runs with memory withheld. We rotate method order, use a fixed seed and temperature zero, and count model-reported input plus output tokens. One warm-up, indexing, signoff and initial connection are excluded. Model API spend was zero with local inference. Hardware, power and service quota are separate. These templated questions form a development set with one completed run per condition. Results can vary by model build, hardware, retrieval and network.
 
-On the 12 questions shared with our [pilot](PILOT.md), Meko improved from 8 to 12 passes and mean time fell from 15.76 to 7.23 seconds. The updated pipeline uses shorter choices, typed filters, one retrieval per task and overlapping trace writes. Multiple changes were made together. The [pilot report](RESULTS.md) and `node replay.js dispatch-carrier` preserve the original experiment.
+On the 12 questions shared with our [pilot](pilot/README.md), Meko improved from 8 to 12 passes and mean time fell from 15.76 to 7.23 seconds. The updated pipeline uses shorter choices, typed filters, one retrieval per task and overlapping trace writes. Multiple changes were made together. The [pilot report](pilot/RESULTS.md) and `node pilot/replay.js dispatch-carrier` preserve the original experiment.
 
 ## Project guide
 
-| Files | Purpose |
+| Directory | Contents |
 | --- | --- |
-| `suite.js`, `cases.js` | Synthetic questions, reproducible data, contracts and scoring |
-| `engine.js`, `relay.js`, `audit.js` | Agent execution, Meko handoffs, verification |
-| `measure.js`, `summarize.js` | Experiments, receipt validation and report |
-| `server.js`, `docs/` | Local runner, public replay, captions and narrated video |
+| [src/](src/) | Agent decisions, synthetic orders, SQL, scoring and the local server |
+| [src/meko/](src/meko/) | Meko Cloud setup, MCP client, memory retrieval and token tracking |
+| [scripts/](scripts/) | Seed policies, approve shift notes, measure runs and build the report |
+| [tests/](tests/) | Automated checks for the agents, evidence and public replay |
+| [docs/](docs/) | Static site for Cloudflare Pages and GitHub Pages |
+| [docs/assets/](docs/assets/) | Dashboard code, styles, images and licensed font |
+| [docs/data/](docs/data/) | Published decisions and benchmark evidence |
+| [docs/media/](docs/media/) | Captioned demo video |
+| [reports/](reports/) | Results for the 54-question benchmark |
+| [pilot/](pilot/) | Original 12-question experiment, replay and results |
 
-Built for [ContextCon Theme 08](https://www.hackerearth.com/lp/challenges/contextcon#themes). The 81-second walkthrough uses captured application states from a live run and recorded comparisons, edited for timing, with synthetic narration. The dashboard bundles [Inter](docs/FONT-LICENSE.txt) locally. No application analytics, cookies or account are needed for replay.
+Built for [ContextCon Theme 08](https://www.hackerearth.com/lp/challenges/contextcon#themes). The 81-second walkthrough uses captured application states from a live run and recorded comparisons, edited for timing, with synthetic narration. The dashboard bundles [Inter](docs/assets/FONT-LICENSE.txt) locally. No application analytics, cookies or account are needed for replay.

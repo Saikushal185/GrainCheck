@@ -39,4 +39,4 @@ Raw passes require the right policy, grouping, week, ranking rule and exact answ
 
 Answer time measures the mean from task start through the model decision. Logged time includes outstanding cloud trace writes. The first model load, one-time connection, policy indexing and the six synthetic signoffs are outside both. API fees refer to the local model only. Service quota, power, hardware and retries are excluded. One completed trial per case and method. These are synthetic development questions, not a production accuracy estimate.
 
-Verified 72 Meko conversations and 216 distinct token acknowledgements. See [the public evidence](docs/benchmark.json) for every question.
+Verified 72 Meko conversations and 216 distinct token acknowledgements. See [the public evidence](../docs/data/benchmark.json) for every question.

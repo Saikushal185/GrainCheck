@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { tasks, fingerprint } from "./cases.js";
-import { aggregate, oracle } from "./cases.js";
-import { rank } from "./agents.js";
+import { tasks, fingerprint } from "../src/cases.js";
+import { aggregate, oracle } from "../src/cases.js";
+import { rank } from "../src/agents.js";
 import assert from "node:assert/strict";
 
 const { config, rows, summary } = JSON.parse(

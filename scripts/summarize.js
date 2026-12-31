@@ -1,5 +1,5 @@
-import { suite, conditions, digest, corrections } from "./suite.js";
-import { audit } from "./audit.js";
+import { suite, conditions, digest, corrections } from "../src/suite.js";
+import { audit } from "../src/audit.js";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 const path = process.argv[2] || "runs/comparison";
@@ -57,8 +57,9 @@ const data = {
   receipts: receipts.size,
   cases: datasets,
 };
-mkdirSync("docs", { recursive: true });
-writeFileSync("docs/benchmark.json", JSON.stringify(data) + "\n");
+mkdirSync("reports", { recursive: true });
+mkdirSync("docs/data", { recursive: true });
+writeFileSync("docs/data/benchmark.json", JSON.stringify(data) + "\n");
 const fmt = (x) => x.toFixed(2);
 function summarize(records, m) {
   const vals = records.map((t) => t.outcomes[m]);
@@ -107,7 +108,7 @@ const report = [
     seen.size +
     " Meko conversations and " +
     receipts.size +
-    " distinct token acknowledgements. See [the public evidence](docs/benchmark.json) for every question.",
+    " distinct token acknowledgements. See [the public evidence](../docs/data/benchmark.json) for every question.",
 ].join("\n\n");
 console.log(report.split("## How")[0]);
-if (!partial) writeFileSync("BENCHMARK.md", report + "\n");
+if (!partial) writeFileSync("reports/BENCHMARK.md", report + "\n");

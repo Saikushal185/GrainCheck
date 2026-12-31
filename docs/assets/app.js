@@ -593,7 +593,7 @@ window.addEventListener("hashchange", () => {
 });
 async function boot() {
   try {
-    const resp = await fetch("./benchmark.json");
+    const resp = await fetch("./data/benchmark.json");
     if (!resp.ok) throw Error("Data unavailable");
     data = await resp.json();
     items = data.cases;

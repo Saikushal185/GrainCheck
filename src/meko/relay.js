@@ -1,5 +1,5 @@
-import {corrections} from "./suite.js";
-import {model} from "./agents.js";
+import {corrections} from "../suite.js";
+import {model} from "../agents.js";
 import {connect} from "./meko.js";
 export async function relay(){
  const m=await connect();

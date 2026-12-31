@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { tasks, fingerprint } from "./cases.js";
-import { chat, model, settings, run } from "./agents.js";
+import { tasks, fingerprint } from "../src/cases.js";
+import { chat, model, settings, run } from "../src/agents.js";
 const args = process.argv.slice(2);
 const modes = args.includes("--meko")
   ? ["meko", "full", "keyword"]
@@ -13,7 +13,7 @@ const tags = await (await fetch("http://127.0.0.1:11434/api/tags")).json();
 const digest = tags.models.find((m) => m.name === model)?.digest;
 if (!digest) throw Error("Missing Ollama model " + model);
 const meko = modes.includes("meko")
-  ? await (await import("./meko.js")).connect()
+  ? await (await import("../src/meko/meko.js")).connect()
   : null;
 try {
   mkdirSync(dir, { recursive: true });

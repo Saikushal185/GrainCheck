@@ -33,4 +33,4 @@ A failure lists every failed check. Each entry ends with the input plus output t
 | packing-carrier | Pass · 610 | Pass · 1422 | Pass · 610 |
 | packing-hub | ranking, answer · 611 | ranking, answer · 1424 | ranking, answer · 611 |
 
-The totals cover model inference. Elapsed time includes network calls and trace writes. Local compute, electricity and Meko service usage are excluded from model API spend. See [methodology](PILOT.md#method) for scope and limitations.
+The totals cover model inference. Elapsed time includes network calls and trace writes. Local compute, electricity and Meko service usage are excluded from model API spend. See [methodology](README.md#method) for scope and limitations.

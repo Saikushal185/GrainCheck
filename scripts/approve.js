@@ -1,5 +1,5 @@
-import { relay } from "./relay.js";
-import { corrections } from "./suite.js";
+import { relay } from "../src/meko/relay.js";
+import { corrections } from "../src/suite.js";
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 mkdirSync("runs", { recursive: true });
 const path = "runs/signoffs.json";

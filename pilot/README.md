@@ -11,9 +11,9 @@ On 12 development questions, Meko used 57.4% fewer model tokens than full histor
 With Node.js 24 or later, run these commands from the project directory. Replay uses saved model decisions and executes the SQL and ranking again. It needs no API key or model download.
 
 ```sh
-node --test
-node replay.js dispatch-carrier
-node replay.js promise-carrier
+npm test
+node pilot/replay.js dispatch-carrier
+node pilot/replay.js promise-carrier
 ```
 
 In week 2, Atlas had 9 dispatch breaches among 91 shipped orders. The full-history analyst used the arrival flag and picked Beacon. The targeted prompts led the analyst to select the warehouse handoff flag. The second replay shows the reverse problem. A targeted prompt still allowed the model to choose the wrong population. Inspect the eligibility rule before trusting a plausible answer.
@@ -25,19 +25,19 @@ Install Node.js 24+, [Ollama](https://ollama.com/) and the dependencies. Make su
 ```sh
 npm ci
 ollama pull qwen3:4b-instruct-2507-q4_K_M
-node bench.js --smoke
+node pilot/bench.js --smoke
 ```
 
 For the live comparison, set `MEKO_API_KEY` in the process environment using a [Meko Cloud key](https://docs.mekodata.ai/use-meko/api-keys/) with read and write access. Keep secrets out of the repository. In an existing PowerShell window after installing the Windows user variable, load it with `$env:MEKO_API_KEY = [Environment]::GetEnvironmentVariable('MEKO_API_KEY', 'User')`.
 
 ```sh
-node setup.js
-node bench.js --meko
+node scripts/setup.js
+node pilot/bench.js --meko
 ```
 
 Setup creates or reuses an owned datapack named `contextcon-graincheck` and indexes six synthetic policies. Reserve that name for this benchmark. The live run sends synthetic prompts and outputs to Meko Cloud and consumes service quota. Omit `--meko` for only the two local controls. Add `--smoke` for a single question. The runner prints the timestamped output directory first.
 
-Use `node report.js runs/<timestamp>` to verify and print a complete run. Replace the placeholder with the printed folder. A second path such as `reports/new` writes a Markdown table and a JSON export there. The raw run includes trace identifiers and is ignored by Git. The export omits account and trace identifiers.
+Use `node pilot/report.js runs/<timestamp>` to verify and print a complete run. Replace the placeholder with the printed folder. A second path such as `reports/new` writes a Markdown table and a JSON export there. The raw run includes trace identifiers and is ignored by Git. The export omits account and trace identifiers.
 
 ## Method
 

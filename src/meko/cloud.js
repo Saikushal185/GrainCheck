@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
-import { documents } from "./agents.js";
+import { documents } from "../agents.js";
 if (!process.env.MEKO_API_KEY) throw Error("Set MEKO_API_KEY for Meko Cloud");
 const api = "https://api.mekodata.ai/api/v1";
 async function request(path, body) {

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rows, tasks, oracle, aggregate } from "./cases.js";
-import { run, rank, keyword } from "./agents.js";
+import { rows, tasks, oracle, aggregate } from "../src/cases.js";
+import { run, rank, keyword } from "../src/agents.js";
 
 test("fixed data includes repeated order lines and six policy pairs", () => {
   assert.equal(rows.length, 2269);

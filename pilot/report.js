@@ -1,12 +1,12 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { fingerprint, tasks } from "./cases.js";
+import { fingerprint, tasks } from "../src/cases.js";
 import assert from "node:assert/strict";
 
 const dir = process.argv[2],
   dest = process.argv[3];
 if (!dir)
-  throw Error("Usage: node report.js runs/<timestamp> [output-directory]");
+  throw Error("Usage: node pilot/report.js runs/<timestamp> [output-directory]");
 const read = (name) =>
   JSON.parse(readFileSync(join(dir, name + ".json"), "utf8"));
 const config = read("config");
@@ -177,7 +177,7 @@ for (const id of cases) {
 }
 out.push(
   "",
-  "The totals cover model inference. Elapsed time includes network calls and trace writes. Local compute, electricity and Meko service usage are excluded from model API spend. See [methodology](README.md#method) for scope and limitations.",
+  "The totals cover model inference. Elapsed time includes network calls and trace writes. Local compute, electricity and Meko service usage are excluded from model API spend. See [methodology](https://github.com/Saikushal185/GrainCheck/tree/main/pilot#method) for scope and limitations.",
   "",
 );
 console.log(out.join("\n"));

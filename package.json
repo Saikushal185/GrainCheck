@@ -3,15 +3,15 @@
   "version": "1.0.0",
   "description": "Paired context experiments for delivery analytics agents",
   "scripts": {
-    "test": "node --test",
-    "bench": "node bench.js",
-    "report": "node report.js",
-    "seed": "node setup.js",
-    "replay": "node replay.js",
-    "start": "node server.js",
-    "approve": "node approve.js",
-    "measure": "node measure.js runs/comparison",
-    "summarize": "node summarize.js runs/comparison"
+    "test": "node --test tests/*.test.js",
+    "bench": "node pilot/bench.js",
+    "report": "node pilot/report.js",
+    "seed": "node scripts/setup.js",
+    "replay": "node pilot/replay.js",
+    "start": "node src/server.js",
+    "approve": "node scripts/approve.js",
+    "measure": "node scripts/measure.js runs/comparison",
+    "summarize": "node scripts/summarize.js runs/comparison"
   },
   "type": "module",
   "dependencies": {

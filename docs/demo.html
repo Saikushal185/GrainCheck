@@ -10,24 +10,24 @@
     />
     <link
       rel="canonical"
-      href="https://graincheck-contextcon.normalislet4096.chatgpt.site/demo.html"
+      href="https://graincheck.pages.dev/demo"
     />
     <meta
       property="og:image"
-      content="https://graincheck-contextcon.normalislet4096.chatgpt.site/preview.png"
+      content="https://graincheck.pages.dev/assets/preview.png"
     />
     <meta property="og:title" content="GrainCheck · Watch the workflow" />
     <meta property="og:type" content="video.other" />
     <meta
       property="og:url"
-      content="https://graincheck-contextcon.normalislet4096.chatgpt.site/demo.html"
+      content="https://graincheck.pages.dev/demo"
     />
     <meta
       property="og:description"
       content="Can three agents use fewer tokens without confusing a late dispatch with a late delivery?"
     />
-    <link rel="icon" href="mark.svg" sizes="any" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/mark.svg" sizes="any" />
+    <link rel="stylesheet" href="assets/style.css" />
     <style>
       video {
         width: 100%;
@@ -53,7 +53,7 @@
     <header>
       <div class="wrap top">
         <a class="brand" href="./"
-          ><img src="mark.svg" width="34" height="34" alt="" />GrainCheck</a
+          ><img src="assets/mark.svg" width="34" height="34" alt="" />GrainCheck</a
         >
         <div class="tools"><a href="./#memory">Open memory lab →</a></div>
       </div>
@@ -67,7 +67,7 @@
         controls
         playsinline
         preload="auto"
-        poster="preview.png"
+        poster="assets/preview.png"
         aria-label="GrainCheck demonstration with open captions"
       ></video>
       <p id="loading" role="status">Loading the 3 MB video…</p>
@@ -82,7 +82,7 @@
             state.textContent = "Playback failed. Use Download MP4 below.";
           });
           try {
-            const response = await fetch("demo.mp4");
+            const response = await fetch("media/demo.mp4");
             if (!response.ok) throw new Error("Video unavailable");
             const source = URL.createObjectURL(await response.blob());
             player.src = source;
@@ -90,14 +90,14 @@
               if (!e.persisted) URL.revokeObjectURL(source);
             });
           } catch {
-            player.src = "demo.mp4";
+            player.src = "media/demo.mp4";
           }
         })();
       </script>
       <noscript><style>#loading { display: none; }</style>Use the MP4 download below.</noscript>
       <div class="line">
         <a class="btn primary" href="./">Explore the benchmark</a
-        ><a class="btn" href="demo.mp4" download>Download MP4</a>
+        ><a class="btn" href="media/demo.mp4" download>Download MP4</a>
       </div>
       <section class="info">
         <h2>What the experiment shows</h2>
@@ -113,7 +113,7 @@
           checked passes from 6 to 17. A local glossary also passed 17. Compare
           both in the
           <a
-            href="https://github.com/Saikushal185/GrainCheck/blob/main/BENCHMARK.md"
+            href="https://github.com/Saikushal185/GrainCheck/blob/main/reports/BENCHMARK.md"
             >results table</a
           >.
         </p>

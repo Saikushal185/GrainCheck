@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const host = "127.0.0.1",
   port = Number(process.env.PORT || 4589);
 const addr = host + ":" + port;
-const root = fileURLToPath(new URL("./docs/", import.meta.url));
+const root = fileURLToPath(new URL("../docs/", import.meta.url));
 const extensions = {
   html: "text/html; charset=utf-8",
   js: "text/javascript",
@@ -41,9 +41,9 @@ http
           200,
           JSON.stringify({ local: true, cloud: local, digest }),
         );
-      const file = path === "/" ? "index.html" : path.slice(1);
+      const file = path === "/" ? "index.html" : path === "/demo" ? "demo.html" : path.slice(1);
       const ext = extensions[file.split(".").pop()];
-      if (/^[\w.-]+$/.test(file) && ext && existsSync(root + file))
+      if (/^(?:(?:assets|data|media)\/)?[\w-]+(?:\.[\w-]+)+$/.test(file) && ext && existsSync(root + file))
         return reply(200, readFileSync(root + file), ext);
       return reply(404, readFileSync(root + "404.html"), extensions.html);
     }
@@ -75,7 +75,7 @@ http
     const send = (evt) => res.write(JSON.stringify(evt) + "\n");
     try {
       send({ phase: "start" });
-      if (remote && !cloud) cloud = await (await import("./relay.js")).relay();
+      if (remote && !cloud) cloud = await (await import("./meko/relay.js")).relay();
       const refs = remote
         ? JSON.parse(readFileSync("runs/signoffs.json", "utf8"))
         : {};
