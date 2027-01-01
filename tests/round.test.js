@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { suite, digest, conditions, contracts } from "../src/suite.js";
 import { reconcile } from "../src/audit.js";
@@ -15,6 +16,17 @@ test("54 unique cases, each with explicit filters and a valid independent answer
   assert.equal(suite.filter((t) => t.alias).length, 18);
   assert.equal(publicRun.config.digest, digest);
   assert.match(publicRun.manifestDigest, /^[a-f0-9]{64}$/);
+  const { manifestDigest, ...body } = publicRun;
+  const computed = createHash("sha256")
+    .update(JSON.stringify(body))
+    .digest("hex");
+  assert.equal(computed, manifestDigest);
+  const tampered = structuredClone(body);
+  tampered.cases[0].outcomes.meko.pass = !tampered.cases[0].outcomes.meko.pass;
+  const tamperedDigest = createHash("sha256")
+    .update(JSON.stringify(tampered))
+    .digest("hex");
+  assert.notEqual(tamperedDigest, manifestDigest);
   for (const t of suite) {
     assert.deepEqual(parseFilters(t.question), {
       week: t.week,

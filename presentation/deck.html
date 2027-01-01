@@ -62,11 +62,11 @@
     <div style="margin-top:26px">
       <span class="pill">qwen3.5-4b (zero-hint raw inputs)</span>
       <span class="pill">54 cases · 180 runs · 540 model calls</span>
-      <span class="pill">10x scale: 93.1% fewer tokens</span>
+      <span class="pill">10x scale: 93.3% fewer tokens</span>
     </div>
   </div>
   <div class="grid3">
-    <div class="card"><div class="big">93.1%</div><div class="label">Token reduction at 10x (60 docs)</div><div class="muted">38,916 full vs 2,692 Meko (14.5× fewer) with 6/6 accuracy.</div></div>
+    <div class="card"><div class="big">93.3%</div><div class="label">Token reduction at 10x (60 docs)</div><div class="muted">40,430 full vs 2,692 Meko (15.0× fewer) with 6/6 accuracy.</div></div>
     <div class="card"><div class="big">53 / 54</div><div class="label">Meko raw passes (18/18 aliases)</div><div class="muted">Beats BM25 (42/54) and full history raw (50/54) with zero hints.</div></div>
     <div class="card"><div class="big">-66.7%</div><div class="label">LLM calls on Trace &amp; Resume</div><div class="muted">3 → 1 call via artifact_get SHA-256 + conversation_get.</div></div>
   </div>
@@ -144,18 +144,18 @@
   <div>
     <div class="kicker">04 · Multi-Scale Curve (Theme 08 Bonus)</div>
     <h2>Scaling from 6 → 18 → 60 realistic logistics SOPs</h2>
-    <p class="lead">6 stratified cases across all 6 topics (original, paraphrase, and shift alias). As docs grow 10×, full-history tokens explode linearly while Meko stays flat.</p>
+    <p class="lead">6 stratified cases across all 6 topics (original, paraphrase, and shift alias). All three methods receive the exact same 6 shift glossary entries alongside the 6 / 18 / 60 ops docs.</p>
     <table>
       <thead><tr><th>Scale</th><th class="num">Docs</th><th class="num">Full tokens (pass)</th><th class="num">BM25 tokens (pass)</th><th class="num">Meko tokens (pass)</th><th class="num">Full → Meko reduction</th></tr></thead>
       <tbody>
-        <tr><td><strong>1x</strong></td><td class="num">6</td><td class="num">7,676 (5/6)</td><td class="num">2,458 (4/6)</td><td class="num"><span class="hl">2,704 (6/6)</span></td><td class="num"><span class="hl">64.8% (2.8×)</span></td></tr>
-        <tr><td><strong>3x</strong></td><td class="num">18</td><td class="num">15,231 (5/6)</td><td class="num">2,425 (4/6)</td><td class="num"><span class="hl">2,704 (6/6)</span></td><td class="num"><span class="hl">82.2% (5.6×)</span></td></tr>
-        <tr><td><strong>10x</strong></td><td class="num">60</td><td class="num">38,916 (5/6)</td><td class="num">2,373 (4/6)</td><td class="num"><span class="hl">2,692 (6/6)</span></td><td class="num"><span class="hl">93.1% (14.5×)</span></td></tr>
+        <tr><td><strong>1x</strong></td><td class="num">6</td><td class="num">9,188 (5/6)</td><td class="num">2,488 (4/6)</td><td class="num"><span class="hl">2,704 (6/6)</span></td><td class="num"><span class="hl">70.6% (3.4×)</span></td></tr>
+        <tr><td><strong>3x</strong></td><td class="num">18</td><td class="num">16,750 (6/6)</td><td class="num">2,463 (6/6)</td><td class="num"><span class="hl">2,704 (6/6)</span></td><td class="num"><span class="hl">83.9% (6.2×)</span></td></tr>
+        <tr><td><strong>10x</strong></td><td class="num">60</td><td class="num">40,430 (6/6)</td><td class="num">2,373 (5/6)</td><td class="num"><span class="hl">2,692 (6/6)</span></td><td class="num"><span class="hl">93.3% (15.0×)</span></td></tr>
       </tbody>
     </table>
     <div class="card" style="margin-top:26px">
       <h3>Why this answers Theme 08 directly</h3>
-      <div class="muted">Meko advertises "up to 15× fewer tokens." Without cherry-picking or rigging distractors, our 60-document realistic ops corpus measured <strong>14.5× fewer tokens (93.1% reduction)</strong> with <strong>6/6 accuracy</strong> — higher than both full history (5/6) and BM25 (4/6).</div>
+      <div class="muted">Meko advertises "up to 15× fewer tokens." Giving full history and BM25 the exact same 6 shift glossary entries across 60 realistic ops docs measured <strong>15.0× fewer tokens (93.3% reduction)</strong> with <strong>6/6 accuracy</strong> — matching full history while beating BM25 (5/6).</div>
     </div>
   </div>
   <div class="footer"><span>54 non-contradictory logistics SOPs/bulletins/changelogs · SHA-256 scale digests recorded</span><span>Slide 5 / 9</span></div>
@@ -205,7 +205,7 @@
       <div class="card">
         <div class="big">2 Tools</div>
         <div class="label">Same datapack, zero direct handoff</div>
-        <div class="muted">Secondary MCP client <code>graincheck:sql-reviewer</code> (conv <code>c0830d0d7bc9…</code>) read promoted <code>Quiet lane</code> rule (<code>match_quality: mid</code>) and verified Reviewer artifact <code>a5fbd3b61489…</code> (<strong>verified: true</strong>), generating governed SQL view <code>v_quiet_lane_weekly</code> inside Project <strong>GrainCheck ContextCon</strong>.</div>
+        <div class="muted">Secondary MCP client <code>graincheck:sql-reviewer</code> (conv <code>86711f52afdb…</code>) read promoted <code>Quiet lane</code> rule (<code>match_quality: mid</code>) and verified Reviewer artifact <code>a5fbd3b61489…</code> (<strong>verified: true</strong>), generating valid weekly PostgreSQL view <code>v_quiet_lane_weekly</code> inside Project <strong>GrainCheck ContextCon</strong>.</div>
       </div>
     </div>
     <div class="card" style="margin-top:22px">
@@ -233,10 +233,10 @@
       <div class="card">
         <h3>Open, reproducible, MIT licensed</h3>
         <ul>
-          <li><code>npm ci &amp;&amp; npm test &amp;&amp; npm start</code> (Node 24+, <strong>23/23 tests passing</strong>).</li>
+          <li><code>npm ci &amp;&amp; npm test &amp;&amp; npm start</code> (Node 24+, <strong>26/26 tests passing</strong>).</li>
           <li>Supports local <strong>Ollama</strong> default OR any OpenAI-compatible <code>LLM_BASE_URL</code>.</li>
-          <li>Zero-setup <code>node:sqlite</code> default + optional fail-closed Postgres (<code>pg</code>).</li>
-          <li><code>manifestDigest</code> SHA-256 seals <strong>72 conversations, 216 receipts</strong>, artifacts &amp; experiments.</li>
+          <li>Zero-setup <code>node:sqlite</code> default + optional fail-closed Postgres (<code>pg</code>, verified TLS &amp; grouping).</li>
+          <li>Full-payload <code>manifestDigest</code> SHA-256 (verified in browser &amp; tests) seals <strong>cases, 72 convs, 216 acks</strong> &amp; experiments.</li>
         </ul>
       </div>
     </div>
@@ -252,7 +252,7 @@
     <div class="grid3">
       <div class="card"><div class="label hl">Live Replay Dashboard</div><div class="muted">https://graincheck.pages.dev/<br/>Zero keys · Desktop &amp; mobile</div></div>
       <div class="card"><div class="label hl">GitHub Repository (MIT)</div><div class="muted">github.com/Saikushal185/GrainCheck<br/>Full code, tests &amp; sealed JSON</div></div>
-      <div class="card"><div class="label hl">Manifest SHA-256</div><div class="muted"><code>947946fab9e29449…</code><br/>72 convs · 216 acks · 100% real</div></div>
+      <div class="card"><div class="label hl">Manifest SHA-256</div><div class="muted"><code>7f0ec1c3fdd11420…</code><br/>Full payload · Verified in browser</div></div>
     </div>
   </div>
   <div class="footer"><span>Built for ContextCon: Remember Everything · YugabyteDB × HackerEarth</span><span>Slide 9 / 9</span></div>

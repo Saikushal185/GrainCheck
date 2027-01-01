@@ -52,43 +52,6 @@ async function call(name, args = {}) {
 }
 
 try {
-  // 1. Organize datapack into a Meko Project (idempotent check first).
-  let projectInfo = { name: "GrainCheck ContextCon", folder: "v2-benchmark", id: null, filed: false };
-  try {
-    const listed = await call("project_list", {});
-    const projects = listed.projects || listed.items || [];
-    let proj = projects.find((p) => (p.project_name || p.name) === projectInfo.name);
-    if (!proj) {
-      proj = await call("project_create", {
-        project_name: projectInfo.name,
-        description: "ContextCon Theme 08 delivery analytics governance benchmark",
-        folders: [{ name: projectInfo.folder, description: "Clean v2 runs and shared memory" }],
-      });
-    }
-    const projectId = proj.project_id || proj.id;
-    projectInfo.id = projectId;
-    if (projectId) {
-      const desc = await call("project_describe", { project_id: projectId });
-      const folders = desc.folders || [];
-      let folder = folders.find((f) => (f.folder_name || f.name) === projectInfo.folder);
-      if (!folder) {
-        folder = await call("project_folder_create", {
-          project_id: projectId,
-          folder_name: projectInfo.folder,
-          description: "Clean v2 runs and shared memory",
-        });
-      }
-      const folderId = folder.folder_id || folder.id;
-      if (folderId) {
-        await call("project_add_datapack", { datapack_id: dp, folder_id: folderId });
-        projectInfo.filed = true;
-      }
-    }
-  } catch (err) {
-    projectInfo.note = err.message.slice(0, 160);
-  }
-
-  // 2. Separate MCP client identity consumes promoted shift rule + Reviewer SHA-256 artifact.
   const agentId = "graincheck:sql-reviewer";
   const conv = await call("conversation_create", {
     datapack_id: dp,
@@ -96,6 +59,62 @@ try {
     title: "Cross-tool SQL view audit (secondary MCP client)",
     session_id: crypto.randomUUID(),
   });
+
+  let projectInfo = { name: "GrainCheck ContextCon", folder: "v2-benchmark", id: null, folderId: null, filed: false };
+  try {
+    const listed = await call("project_list", { conversation_id: conv.id });
+    const projects = [
+      ...(listed.owned || []),
+      ...(listed.shared || []),
+      ...(listed.projects || []),
+      ...(listed.items || []),
+    ];
+    let proj = projects.find((p) => (p.project_name || p.name) === projectInfo.name);
+    if (!proj) {
+      proj = await call("project_create", {
+        conversation_id: conv.id,
+        project_name: projectInfo.name,
+        description: "ContextCon Theme 08 delivery analytics governance benchmark",
+        folders: [projectInfo.folder],
+      });
+    }
+    const projectId = proj.project_id || proj.id;
+    projectInfo.id = projectId;
+    if (projectId) {
+      const desc = await call("project_describe", {
+        conversation_id: conv.id,
+        project_id: projectId,
+      });
+      const folders = desc.folders || [];
+      let folder = folders.find((f) => (f.folder_name || f.name) === projectInfo.folder);
+      if (!folder) {
+        folder = await call("project_folder_create", {
+          conversation_id: conv.id,
+          project_id: projectId,
+          folder_name: projectInfo.folder,
+          description: "Clean v2 runs and shared memory",
+        });
+      }
+      const folderId = folder.folder_id || folder.id;
+      projectInfo.folderId = folderId ?? null;
+      if (folderId) {
+        const alreadyFiled = (desc.datapacks || []).some(
+          (d) => d.datapack_id === dp && d.folder_id === folderId,
+        );
+        if (!alreadyFiled) {
+          await call("project_add_datapack", {
+            conversation_id: conv.id,
+            datapack_id: dp,
+            folder_id: folderId,
+          });
+        }
+        projectInfo.filed = true;
+      }
+    }
+  } catch (err) {
+    projectInfo.note = err.message.slice(0, 160);
+  }
+
   const search = await call("context_search", {
     datapack_id: dp,
     conversation_id: conv.id,
@@ -124,14 +143,14 @@ try {
     "-- Governed SQL view generated from Meko promoted shift rule 'Quiet lane' -> scan",
     "CREATE OR REPLACE VIEW v_quiet_lane_weekly AS",
     "WITH units AS (",
-    "  SELECT carrier AS name, MAX(unscanned) AS hit",
+    "  SELECT week, carrier AS name, MAX(unscanned) AS hit",
     "  FROM graincheck_lines",
     "  WHERE status != 'cancelled'",
-    "  GROUP BY week, id",
+    "  GROUP BY week, id, carrier",
     ")",
-    "SELECT name, SUM(hit) AS issues, COUNT(*) AS eligible,",
+    "SELECT week, name, SUM(hit) AS issues, COUNT(*) AS eligible,",
     "  ROUND(100.0 * SUM(hit) / COUNT(*), 6) AS percent",
-    "FROM units GROUP BY name ORDER BY percent DESC, name;",
+    "FROM units GROUP BY week, name ORDER BY week, percent DESC, name;",
   ].join("\n");
 
   await call("conversation_add_message", {

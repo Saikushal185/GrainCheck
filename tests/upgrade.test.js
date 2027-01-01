@@ -10,7 +10,8 @@ import {
   bm25Search,
   execute,
 } from "../src/engine.js";
-import { buildPostgresSql, createStore } from "../src/db.js";
+import { readFileSync } from "node:fs";
+import { buildPostgresSql, buildSsl, createStore } from "../src/db.js";
 import {
   corpusForScale,
   scaleDigest,
@@ -208,6 +209,107 @@ test("buildPostgresSql enforces strict allowlist and createStore defaults to sql
   });
   assert.ok(res.data.length > 0);
   await store.close();
+});
+
+test("buildPostgresSql groups order-level aggregates by id and selected dimension, and buildSsl honors verify modes", () => {
+  const orderSql = buildPostgresSql({
+    week: 1,
+    group: "carrier",
+    population: "delivered",
+    unit: "order",
+    event: "late",
+  }).sql;
+  assert.match(orderSql, /GROUP BY id, carrier/);
+
+  const orderHubSql = buildPostgresSql({
+    week: 2,
+    group: "hub",
+    population: "shipped",
+    unit: "order",
+    event: "unscanned",
+  }).sql;
+  assert.match(orderHubSql, /GROUP BY id, hub/);
+
+  const itemSql = buildPostgresSql({
+    week: 1,
+    group: "carrier",
+    population: "delivered",
+    unit: "item",
+    event: "broken",
+  }).sql;
+  assert.match(itemSql, /GROUP BY row_id/);
+
+  assert.deepEqual(buildSsl("postgres://u:p@h/db?sslmode=verify-full"), {
+    rejectUnauthorized: true,
+  });
+  assert.deepEqual(buildSsl("postgres://u:p@h/db?sslmode=verify-ca"), {
+    rejectUnauthorized: true,
+  });
+  assert.deepEqual(buildSsl("postgres://u:p@h/db?sslmode=require"), {
+    rejectUnauthorized: false,
+  });
+  assert.equal(buildSsl("postgres://u:p@h/db"), undefined);
+});
+
+test("createRelay rejects unreviewed auto-memory hits when knowledgebase_search misses", async () => {
+  const mockClient = {
+    async close() {},
+    async callTool({ name }) {
+      if (name === "context_search") {
+        return {
+          content: [
+            {
+              text: JSON.stringify({
+                match_quality: "high",
+                results: {
+                  memory: [
+                    { id: "mem-bad", memory: "POISONED private memory", score: 0.99 },
+                  ],
+                  knowledge_base: [],
+                  conversation: {
+                    hits: [{ id: "conv-bad", content: "POISONED chat hit", score: 0.95 }],
+                    thread: [],
+                  },
+                },
+              }),
+            },
+          ],
+        };
+      }
+      if (name === "knowledgebase_search") {
+        return { content: [{ text: JSON.stringify({ results: [], count: 0 }) }] };
+      }
+      return { content: [{ text: JSON.stringify({ ok: true }) }] };
+    },
+  };
+  const r = createRelay(mockClient, { datapack_id: "dp-v2" });
+  const ctx = await r.read(suite[0], { id: "conv-1" }, false);
+  assert.equal(ctx.empty, true);
+  assert.doesNotMatch(ctx.text, /POISONED/);
+  assert.equal(ctx.buckets.memory, 1);
+  assert.equal(ctx.buckets.conversation, 1);
+});
+
+test("execute includes shift glossary entries in scale baselines and crosstool view groups by week and carrier", async () => {
+  const t = scaleSliceTasks.find((x) => x.kind === "memory");
+  const seenFull = [];
+  const seenBm25 = [];
+  const corpus = corpusForScale("1x");
+  await execute(t, "full", null, { corpus }, () => {}, async (prompt) => {
+    seenFull.push(prompt);
+    return { choice: [t.topic, t.group, t.byCount ? "count" : "rate"][seenFull.length - 1], input: 10, output: 1, modelMs: 1 };
+  });
+  await execute(t, "keyword", null, { corpus }, () => {}, async (prompt) => {
+    seenBm25.push(prompt);
+    return { choice: [t.topic, t.group, t.byCount ? "count" : "rate"][seenBm25.length - 1], input: 10, output: 1, modelMs: 1 };
+  });
+  assert.match(seenFull[0], new RegExp(t.alias));
+  assert.match(seenBm25[0], new RegExp(t.alias));
+
+  const crosstoolSrc = readFileSync(new URL("../scripts/crosstool.js", import.meta.url), "utf8");
+  assert.match(crosstoolSrc, /SELECT week, carrier AS name/);
+  assert.match(crosstoolSrc, /GROUP BY week, id, carrier/);
+  assert.match(crosstoolSrc, /GROUP BY week, name ORDER BY week/);
 });
 
 test("createRelay wires all live Meko pillars cleanly with zero deprecated scope args", async () => {

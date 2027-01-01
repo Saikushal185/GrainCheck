@@ -145,6 +145,7 @@ export async function execute(
     optsOrRefs &&
     typeof optsOrRefs === "object" &&
     ("corpus" in optsOrRefs ||
+      "excludeGlossary" in optsOrRefs ||
       "aggregateFn" in optsOrRefs ||
       "resumeFrom" in optsOrRefs ||
       "saveArtifacts" in optsOrRefs ||
@@ -162,19 +163,31 @@ export async function execute(
       ? { id: resume.traceId, task: "V2 " + t.id + " / " + mode }
       : await cloud.start("V2 " + t.id + " / " + mode)
     : null;
-  const baseCorpus = opts.corpus || [
-    ...documents,
-    ...corrections.map((c) => c.text),
+  const withGlossary = (base, entries) => [
+    ...base,
+    ...entries.filter((line) => !base.includes(line)),
   ];
+  const glossaryFull = corrections.map((c) => c.text.split(". ")[0] + ".");
+  const glossarySearch = corrections.map((c) => c.text);
+  const baseCorpus = opts.corpus
+    ? opts.excludeGlossary
+      ? opts.corpus
+      : withGlossary(opts.corpus, glossarySearch)
+    : [...documents, ...glossarySearch];
   let source;
   if (resume) {
     source = { source: "trace_resume", text: "Resumed from checkpoint " + resume.traceId };
   } else if (remote) {
     source = await cloud.read(t, trace, mode === "cold", opts);
   } else if (mode === "full") {
+    const fullDocs = opts.corpus
+      ? opts.excludeGlossary
+        ? opts.corpus
+        : withGlossary(opts.corpus, glossaryFull)
+      : catalog;
     source = {
       source: "full history",
-      text: (opts.corpus || catalog).join("\n"),
+      text: fullDocs.join("\n"),
     };
   } else {
     const hit = bm25Search(t.question, baseCorpus, { limit: 1 })[0];

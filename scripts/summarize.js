@@ -81,63 +81,10 @@ const resume = loadOptional("runs/resume.json");
 const crossTool = loadOptional("runs/crosstool.json");
 const promotions = loadOptional("runs/promotions.json");
 
-const manifestPayload = {
-  config: cfg,
-  conversations: [...seen].sort(),
-  receipts: [...receipts].sort(),
-  artifactHashes: [...artifactHashes].sort(),
-  selflearn: selflearn
-    ? {
-        conversation_id: selflearn.conversation_id,
-        promotedCount: selflearn.promoted?.length ?? 0,
-        verifiedOutcomes: (selflearn.verified || []).map((v) => v.outcome),
-      }
-    : null,
-  scale: scale
-    ? scale.results.map((r) => ({
-        scale: r.scale,
-        docCount: r.docCount,
-        digest: r.digest,
-        summary: r.summary,
-      }))
-    : null,
-  retract: retract
-    ? {
-        alias: retract.alias,
-        memoryId: retract.memoryId,
-        staleCount: retract.staleCount,
-        total: retract.total,
-        staleRatePct: retract.staleRatePct,
-      }
-    : null,
-  resume: resume
-    ? {
-        traceId: resume.traceId,
-        analystArtifactHash: resume.analystArtifactHash,
-        fullLlmCalls: resume.fullLlmCalls,
-        resumedLlmCalls: resume.resumedLlmCalls,
-        callReductionPct: resume.callReductionPct,
-        decisionMatches: resume.decisionMatches,
-      }
-    : null,
-  crossTool: crossTool
-    ? {
-        conversationId: crossTool.conversationId,
-        agentId: crossTool.agentId,
-        artifactVerified: crossTool.artifactVerified,
-        projectId: crossTool.project?.id ?? null,
-      }
-    : null,
-};
-const manifestDigest = createHash("sha256")
-  .update(JSON.stringify(manifestPayload))
-  .digest("hex");
-
-const data = {
+const body = {
   version: 2,
   partial,
   config: cfg,
-  manifestDigest,
   conversations: seen.size,
   receipts: receipts.size,
   artifacts: artifactHashes.size,
@@ -159,6 +106,11 @@ const data = {
     fixedChoice: "promise",
   },
 };
+const manifestDigest = createHash("sha256")
+  .update(JSON.stringify(body))
+  .digest("hex");
+
+const data = { manifestDigest, ...body };
 
 mkdirSync("reports", { recursive: true });
 mkdirSync("docs/data", { recursive: true });
@@ -220,7 +172,11 @@ if (scale?.results?.length) {
       return `| ${r.scale} | ${r.docCount} | ${f ? `${f.totalTokens} (${f.passes}/${f.cases})` : "n/a"} | ${b ? `${b.totalTokens} (${b.passes}/${b.cases})` : "n/a"} | ${m ? `${m.totalTokens} (${m.passes}/${m.cases})` : "n/a"} | ${red} |`;
     }),
   ];
-  sections.push("## Multi-scale curve (`1x / 3x / 10x`, 6 stratified cases)", lines.join("\n"));
+  sections.push(
+    "## Multi-scale curve (`1x / 3x / 10x`, 6 stratified cases)",
+    lines.join("\n") +
+      "\n\nAll three methods (`full`, `bm25`, `meko`) receive the exact same `6` shift glossary entries alongside the `6 / 18 / 60` ops documents.",
+  );
 }
 
 if (selflearn) {

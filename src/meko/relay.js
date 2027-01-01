@@ -222,24 +222,25 @@ export function createRelay(
       return pb - pa || (b.rerank_score ?? b.rank ?? 0) - (a.rerank_score ?? a.rank ?? 0);
     });
     const selected = promotedFirst.filter((x) => x.chunk_text).slice(0, 2);
+    const trustedFallback = texts.filter((x) => x.bucket === "knowledge_base");
     const best = selected[0];
     return {
       source: "context_search+knowledgebase_search",
       forceSource: force_source,
       text: selected.length
         ? selected.map((x) => x.chunk_text).join("\n")
-        : texts.length
-          ? texts.map((x) => x.text).join("\n")
+        : trustedFallback.length
+          ? trustedFallback.map((x) => x.text).join("\n")
           : "No matching policy or shift glossary entry found in datapack.",
-      ref: best?.document_id ?? best?.id ?? texts[0]?.ref ?? null,
-      score: best?.rerank_score ?? best?.rank ?? texts[0]?.score ?? null,
+      ref: best?.document_id ?? best?.id ?? trustedFallback[0]?.ref ?? null,
+      score: best?.rerank_score ?? best?.rank ?? trustedFallback[0]?.score ?? null,
       buckets,
       kbHits: selected.length,
       promotedHit: selected.some((x) => x.metadata_filters?.source === "memory"),
       matchQuality: res.match_quality ?? null,
       agentHint: res.agent_hint ?? null,
       tokenSavings: res.token_savings ?? null,
-      empty: !selected.length && !texts.length,
+      empty: !selected.length && !trustedFallback.length,
     };
   }
 

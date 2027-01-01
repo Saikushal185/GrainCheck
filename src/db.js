@@ -23,7 +23,7 @@ export function buildPostgresSql({ week, group, population, unit, event }) {
       : "status != 'cancelled'";
   const sql = `WITH units AS (
     SELECT ${group} AS name, MAX(${event}) AS hit FROM graincheck_lines
-    WHERE week = $1 AND ${filter} GROUP BY ${unit === "order" ? "id" : "row_id"}
+    WHERE week = $1 AND ${filter} GROUP BY ${unit === "order" ? `id, ${group}` : "row_id"}
   ) SELECT name, SUM(hit)::int AS issues, COUNT(*)::int AS eligible,
     ROUND(100.0 * SUM(hit) / COUNT(*), 6)::float8 AS percent FROM units GROUP BY name ORDER BY percent DESC, name`;
   return { sql, values: [week] };
@@ -36,12 +36,15 @@ function detectEngine(connectionString, override) {
   return "postgres";
 }
 
-function buildSsl(connectionString, caPath) {
+export function buildSsl(connectionString, caPath) {
   const caFile = (caPath || "").trim();
   if (caFile) {
     return { ca: readFileSync(caFile, "utf8"), rejectUnauthorized: true };
   }
-  if (/sslmode=(?:require|verify-full|verify-ca)/i.test(connectionString)) {
+  if (/sslmode=(?:verify-full|verify-ca)/i.test(connectionString)) {
+    return { rejectUnauthorized: true };
+  }
+  if (/sslmode=require/i.test(connectionString)) {
     return { rejectUnauthorized: false };
   }
   return undefined;

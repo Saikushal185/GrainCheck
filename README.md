@@ -27,13 +27,13 @@ Every method receives **only the raw user question** (`t.phrase` hints and `runs
 
 ### Multi-Scale Curve (`1x / 3x / 10x`, 6 Stratified Cases)
 
-Adding `54` realistic, non-contradictory logistics SOPs/bulletins/changelogs (`6 → 18 → 60` documents):
+Adding `54` realistic, non-contradictory logistics SOPs/bulletins/changelogs (`6 → 18 → 60` documents). **All three methods (`full`, `bm25`, `meko`) receive the exact same `6` shift glossary entries:**
 
 | Scale | Docs | Full tokens (pass) | BM25 tokens (pass) | Meko tokens (pass) | Full → Meko savings |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `1x` | 6 | 7,676 (5/6) | 2,458 (4/6) | **2,704 (6/6)** | **64.8% (2.8×)** |
-| `3x` | 18 | 15,231 (5/6) | 2,425 (4/6) | **2,704 (6/6)** | **82.2% (5.6×)** |
-| `10x` | 60 | 38,916 (5/6) | 2,373 (4/6) | **2,692 (6/6)** | **93.1% (14.5×)** |
+| `1x` | 6 | 9,188 (5/6) | 2,488 (4/6) | **2,704 (6/6)** | **70.6% (3.4×)** |
+| `3x` | 18 | 16,750 (6/6) | 2,463 (6/6) | **2,704 (6/6)** | **83.9% (6.2×)** |
+| `10x` | 60 | 40,430 (6/6) | 2,373 (5/6) | **2,692 (6/6)** | **93.3% (15.0×)** |
 
 ## Verified Meko Capabilities & Honest Findings
 
@@ -94,7 +94,7 @@ To run SQL aggregations against PostgreSQL instead of built-in `node:sqlite`, se
 | [src/](src/) | Engine (BM25, OpenAI-compat + Ollama), independent `oracle()`, `audit()`, optional `pg` adapter (`db.js`), `60`-doc corpus (`corpus.js`), loopback server |
 | [src/meko/](src/meko/) | Shared `Owner`/`Maintainer` datapack lookup, two-stage governed MCP relay (`reasoning`, `plan`, `seed`, `artifact_put`/`get`, `selflearning_*`, zero deprecated `scope`) |
 | [scripts/](scripts/) | `probe`, `setup`, `approve`, `measure`, `selflearn`, `scale`, `retract-test`, `resume-demo`, `crosstool`, `seed-pg`, `summarize` |
-| [tests/](tests/) | `23` automated tests (`benchmark.test.js`, `round.test.js`, `site.test.js`, `upgrade.test.js`) |
+| [tests/](tests/) | `26` automated tests (`benchmark.test.js`, `round.test.js`, `site.test.js`, `upgrade.test.js`) |
 | [docs/](docs/) | Zero-framework static replay site on Cloudflare Pages |
 | [presentation/](presentation/) | 9-slide ContextCon presentation HTML & exported PDF |
 | [reports/](reports/) | Sealed v2 benchmark tables & findings (`BENCHMARK.md`) |

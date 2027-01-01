@@ -49,6 +49,7 @@ const badge = (b) =>
 const label = (t) => `${t.alias || names[t.topic]} by ${t.group}`;
 let data,
   items = [],
+  manifestStatus = null,
   local = false,
   cloud = false,
   liveLabel = "Live",
@@ -148,10 +149,34 @@ function chart() {
     }
   };
 }
+async function verifyManifest(payload) {
+  if (!payload?.manifestDigest || !globalThis.crypto?.subtle) return null;
+  try {
+    const { manifestDigest, ...body } = payload;
+    const buf = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(JSON.stringify(body)),
+    );
+    const hex = [...new Uint8Array(buf)]
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    return hex === manifestDigest;
+  } catch {
+    return null;
+  }
+}
 function scalePanel() {
   const sc = data?.scale?.results;
   if (!sc?.length) return "";
-  return `<section class="panel v2panel"><div class="line"><h2>Multi-scale token reduction (1x / 3x / 10x)</h2><span class="mini">6 stratified questions · raw input · zero hints</span></div>
+  const last = sc.at(-1);
+  const lf = last.summary.full,
+    lb = last.summary.keyword,
+    lm = last.summary.meko;
+  const lastPct =
+    lf && lm ? ((100 * (lf.totalTokens - lm.totalTokens)) / lf.totalTokens).toFixed(1) : "0.0";
+  const lastRatio =
+    lf && lm && lm.totalTokens > 0 ? (lf.totalTokens / lm.totalTokens).toFixed(1) : "0.0";
+  return `<section class="panel v2panel"><div class="line"><h2>Multi-scale token reduction (1x / 3x / 10x)</h2><span class="mini">6 stratified questions · shared shift glossary · zero hints</span></div>
   <div class="tableWrap"><table aria-label="Scale curve"><thead><tr><th>Scale</th><th>Docs</th><th>Full history</th><th>BM25</th><th>Meko (governed)</th><th>Full → Meko savings</th></tr></thead>
   <tbody>${sc
     .map((r) => {
@@ -162,7 +187,7 @@ function scalePanel() {
       return `<tr><td><strong>${escape(r.scale)}</strong></td><td>${r.docCount}</td><td>${num(f.totalTokens)} tok (${f.passes}/${f.cases})</td><td>${num(b.totalTokens)} tok (${b.passes}/${b.cases})</td><td><strong>${num(m.totalTokens)} tok (${m.passes}/${m.cases})</strong></td><td><div class="barRow"><div class="barTrack"><div class="barFill" style="width:${pct}%"></div></div><strong>${pct}%</strong></div></td></tr>`;
     })
     .join("")}</tbody></table></div>
-  <p class="sub" style="margin-top:12px">At 60 realistic logistics SOPs (<strong>10x</strong>), Meko cuts tokens by <strong>93.1% (14.5× fewer)</strong> while keeping <strong>6/6</strong> accuracy — beating both full history (<strong>5/6</strong>) and BM25 (<strong>4/6</strong>).</p></section>`;
+  <p class="sub" style="margin-top:12px">At ${last.docCount} realistic logistics SOPs (<strong>${escape(last.scale)}</strong>), with all three methods given the same 6 shift glossary entries, Meko cuts tokens by <strong>${lastPct}% (${lastRatio}× fewer)</strong> while scoring <strong>${lm.passes}/${lm.cases}</strong> vs full history (<strong>${lf.passes}/${lf.cases}</strong>) and BM25 (<strong>${lb.passes}/${lb.cases}</strong>).</p></section>`;
 }
 function overview() {
   const f = totals(items, "full"),
@@ -582,8 +607,11 @@ function render() {
     memory: "Compare prior shift definitions with knowledge search alone.",
   }[tab];
   const modelLabel = data?.config?.model ? escape(data.config.model) : "Qwen3 4B";
+  const manifestBadge = data.manifestDigest
+    ? ` &nbsp;·&nbsp; SHA-256 ${data.manifestDigest.slice(0, 10)} · ${manifestStatus === true ? "verified" : manifestStatus === false ? "MISMATCH" : "recorded"}`
+    : "";
   main.innerHTML =
-    `<div class="line"><div><h1>${title}</h1><p class="sub">${data.partial ? "Preview · " : ""}${tab === "memory" ? "Compare two Meko sessions, self-learning, policy updates, resume, and cross-tool sharing." : tab === "traces" ? "Inspect each policy choice, SQL query, artifact hash, and checked result." : items.length + " delivery questions &nbsp;·&nbsp; 3 agents &nbsp;·&nbsp; " + modelLabel + (data.manifestDigest ? " &nbsp;·&nbsp; SHA-256 " + data.manifestDigest.slice(0, 10) : "")}</p></div>
+    `<div class="line"><div><h1>${title}</h1><p class="sub">${data.partial ? "Preview · " : ""}${tab === "memory" ? "Compare two Meko sessions, self-learning, policy updates, resume, and cross-tool sharing." : tab === "traces" ? "Inspect each policy choice, SQL query, artifact hash, and checked result." : items.length + " delivery questions &nbsp;·&nbsp; 3 agents &nbsp;·&nbsp; " + modelLabel + manifestBadge}</p></div>
  <div class="actions"><button data-action="export">${icon("export")} Export CSV</button><button class="primary" data-action="run">${icon("play", 15)} ${local ? "Run analysis" : "Replay analysis"}</button></div></div>` +
     (tab === "overview" ? overview() : "") +
     (tab === "memory"
@@ -621,7 +649,7 @@ document.addEventListener("click", (e) => {
       show(
         "Data & privacy",
         `<div class="info"><p>This demonstration uses synthetic orders (900 orders, 2,269 item lines). The public dashboard loads local assets and recorded v2 results. It sets no cookies and uses no analytics or browser storage. Cloudflare Pages hosts the public replay.</p>
- <h3>Local execution</h3><p>Live runs call your configured Ollama or OpenAI-compatible endpoint. Meko runs persist synthetic prompts, decisions, artifact hashes, and token counts in the configured datapack. Manage these in <a href="https://cloud.mekodata.ai/">Meko Cloud</a>. Replay and CSV export run in this tab.</p><h3>Evidence seal</h3><p>${data.manifestDigest ? "Manifest SHA-256: <code>" + escape(data.manifestDigest) + "</code>" : "Recorded replay."}</p><h3>Use and questions</h3><p>MIT licensed. Review the <a href="${repo}">repository</a> and contact maintainers through <a href="${repo}/issues">GitHub issues</a>.</p></div>`,
+ <h3>Local execution</h3><p>Live runs call your configured Ollama or OpenAI-compatible endpoint. Meko runs persist synthetic prompts, decisions, artifact hashes, and token counts in the configured datapack. Manage these in <a href="https://cloud.mekodata.ai/">Meko Cloud</a>. Replay and CSV export run in this tab.</p><h3>Evidence seal</h3><p>${data.manifestDigest ? "Manifest SHA-256: <code>" + escape(data.manifestDigest) + "</code> (" + (manifestStatus === true ? "verified in browser" : manifestStatus === false ? "MISMATCH" : "recorded") + ")" : "Recorded replay."}</p><h3>Use and questions</h3><p>MIT licensed. Review the <a href="${repo}">repository</a> and contact maintainers through <a href="${repo}/issues">GitHub issues</a>.</p></div>`,
       );
       break;
     case "export":
@@ -674,6 +702,7 @@ async function boot() {
     data = await resp.json();
     items = data.cases;
     if (!items.length) throw Error("No cases");
+    manifestStatus = await verifyManifest(data);
     if (location.hostname === "127.0.0.1") {
       const env = await fetch("./api/status")
         .then((r) => r.json())

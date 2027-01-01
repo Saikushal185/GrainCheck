@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { corpusForScale, scaleDigest, scaleSliceTasks } from "../src/corpus.js";
 import { execute, llmConfig } from "../src/engine.js";
 import { createStore } from "../src/db.js";
@@ -6,11 +6,20 @@ import { uploadDocuments } from "../src/meko/cloud.js";
 import { relay } from "../src/meko/relay.js";
 
 const localOnly = process.argv.includes("--local-only");
+const refreshBaselines = process.argv.includes("--refresh-baselines");
 const scales = ["1x", "3x", "10x"];
 mkdirSync("runs", { recursive: true });
 
+const existingScale =
+  refreshBaselines && existsSync("runs/scale.json")
+    ? JSON.parse(readFileSync("runs/scale.json", "utf8"))
+    : null;
+if (refreshBaselines && !existingScale?.results?.length) {
+  throw Error("runs/scale.json is required for --refresh-baselines");
+}
+
 const store = createStore();
-const cloud = localOnly ? null : await relay();
+const cloud = localOnly || refreshBaselines ? null : await relay();
 try {
   const results = [];
   for (const scale of scales) {
@@ -18,11 +27,23 @@ try {
     if (cloud) {
       await uploadDocuments(corpus, { prefix: "ops", log: false });
     }
-    const modes = cloud ? ["full", "keyword", "meko"] : ["full", "keyword"];
-    const runs = [];
+    const prevMekoRuns = refreshBaselines
+      ? (existingScale.results.find((r) => r.scale === scale)?.runs || []).filter(
+          (x) => x.mode === "meko",
+        )
+      : [];
+    const modes = refreshBaselines
+      ? prevMekoRuns.length
+        ? ["full", "keyword", "meko"]
+        : ["full", "keyword"]
+      : cloud
+        ? ["full", "keyword", "meko"]
+        : ["full", "keyword"];
+    const runModes = refreshBaselines ? ["full", "keyword"] : modes;
+    const runs = [...prevMekoRuns];
     for (const [i, t] of scaleSliceTasks.entries()) {
-      for (let j = 0; j < modes.length; j++) {
-        const mode = modes[(i + j) % modes.length];
+      for (let j = 0; j < runModes.length; j++) {
+        const mode = runModes[(i + j) % runModes.length];
         const r = await execute(t, mode, cloud, {
           corpus,
           aggregateFn: (p) => store.aggregate(p),
@@ -70,6 +91,7 @@ try {
     model: llmConfig().model,
     dbEngine: store.engine,
     localOnly,
+    baselineIncludesShiftGlossary: true,
     results,
   };
   writeFileSync("runs/scale.json", JSON.stringify(output, null, 2));

@@ -1,6 +1,6 @@
 # GrainCheck v2 field test
 
-Model: `qwen3.5-4b` (`openai-compatible`) · DB engine: `sqlite` · Datapack: `contextcon-graincheck-v2` · Manifest SHA-256: `a0f8f704cffb2ca0…`
+Model: `qwen3.5-4b` (`openai-compatible`) · DB engine: `sqlite` · Datapack: `contextcon-graincheck-v2` · Manifest SHA-256: `7f0ec1c3fdd11420…`
 
 | Method | Cases | Tokens | Per case | Answer (s) | Logged (s) | Raw passes | Checked passes | Model API fees |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -37,9 +37,11 @@ Model: `qwen3.5-4b` (`openai-compatible`) · DB engine: `sqlite` · Datapack: `c
 
 | Scale | Docs | Full tokens (pass) | BM25 tokens (pass) | Meko tokens (pass) | Full→Meko reduction |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1x | 6 | 7676 (5/6) | 2458 (4/6) | 2704 (6/6) | 64.8% |
-| 3x | 18 | 15231 (5/6) | 2425 (4/6) | 2704 (6/6) | 82.2% |
-| 10x | 60 | 38916 (5/6) | 2373 (4/6) | 2692 (6/6) | 93.1% |
+| 1x | 6 | 9188 (5/6) | 2488 (4/6) | 2704 (6/6) | 70.6% |
+| 3x | 18 | 16750 (6/6) | 2463 (6/6) | 2704 (6/6) | 83.9% |
+| 10x | 60 | 40430 (6/6) | 2373 (5/6) | 2692 (6/6) | 93.3% |
+
+All three methods (`full`, `bm25`, `meko`) receive the exact same `6` shift glossary entries alongside the `6 / 18 / 60` ops documents.
 
 ## Self-learning & memory governance
 
@@ -66,7 +68,7 @@ Task `promise-carrier`: full run made **3** LLM calls; crash-resumed run loaded 
 
 ## Cross-tool shared memory
 
-Secondary MCP client `graincheck:sql-reviewer` (conversation `c0830d0d7bc948c28db11a5ef4e2c892`) retrieved promoted `Quiet lane` context (`match_quality: mid`) and verified Reviewer artifact `a5fbd3b61489…` (`verified: true`). Meko Project filed: **GrainCheck ContextCon**.
+Secondary MCP client `graincheck:sql-reviewer` (conversation `86711f52afdb41ad9e218b76a6273783`) retrieved promoted `Quiet lane` context (`match_quality: mid`) and verified Reviewer artifact `a5fbd3b61489…` (`verified: true`). Meko Project filed: **GrainCheck ContextCon**.
 
 ## How to read this table
 
