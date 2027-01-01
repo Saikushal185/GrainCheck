@@ -2,33 +2,52 @@
 
 **A warehouse ships a package late. It still arrives on time. Which team missed its target?**
 
-A query can run perfectly and still measure the wrong event. GrainCheck shows how context changes the metric three analytics agents choose, which orders they count, and how many tokens they spend.
+A query can run cleanly and still measure the wrong event. GrainCheck tests how governed context on [Meko Cloud](https://cloud.mekodata.ai/) changes the metric three analytics agents choose (`Steward → Analyst → Reviewer`), which rows they count, and how many tokens they spend — using **zero query hints**, a **real BM25 baseline**, and an **independent row-by-row oracle**.
 
-[Open the dashboard](https://graincheck.pages.dev/) · [Watch the narrated demo](https://graincheck.pages.dev/demo) · [Explore the memory experiment](https://graincheck.pages.dev/#memory) · [See all results](reports/BENCHMARK.md)
+[Open the replay dashboard](https://graincheck.pages.dev/) · [Watch the demo](https://graincheck.pages.dev/demo) · [Explore the memory lab](https://graincheck.pages.dev/#memory) · [Benchmark report](reports/BENCHMARK.md) · [Presentation deck (PDF)](presentation/GrainCheck-ContextCon-2027.pdf)
 
 ![GrainCheck comparing model tokens, checked passes and latency](docs/assets/preview.png)
 
-## What changed
+> **SYNTHETIC DATA ONLY.** All orders (`900` orders, `2,269` item lines, deterministic seed `99231`), policies, shift rules, and operational distractor documents are synthetic.
 
-On 54 synthetic questions, Meko used **77.1% fewer model tokens** than full history. All methods used the same local Qwen3 4B model, the same three roles and the same SQL tools.
+## v2 Results (`qwen3.5-4b`, Zero Hints, `contextcon-graincheck-v2`)
 
-| Method | Total tokens | Raw passes | Checked passes | Mean time including logging |
-| --- | ---: | ---: | ---: | ---: |
-| Full history | 75,421 | 38/54 | 47/54 | 3.07 s |
-| Local keyword search | 17,291 | 48/54 | 51/54 | 2.88 s |
-| Meko | 17,280 | 50/54 | 52/54 | 6.23 s |
+Every method receives **only the raw user question** (`t.phrase` hints and `runs/signoffs.json` ID pins removed). All `54` cases ran with `temperature: 0`, `seed: 42`, and governed two-stage Meko retrieval (`context_search` + `knowledgebase_search` prioritizing human-promoted `memory_promote` rules).
 
-**The important control** is local keyword search. It used just 11 more tokens than Meko across all 54 cases and ran faster. The strongest reason to use Meko here is to preserve decisions across sessions, track their source and audit later work.
+| Method | Cases | Total tokens | Per case | Answer (s) | Logged (s) | Raw passes | Checked passes | Model API fees |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full history | 54 | 82,650 | 1,530.6 | 6.60 | 6.60 | 50/54 | 54/54 | $0.00 |
+| Local BM25 (`k1=1.2, b=0.75`) | 54 | 22,353 | 413.9 | 1.56 | 1.56 | 42/54 | 42/54 | $0.00 |
+| **Meko (governed)** | **54** | **24,371** | **451.3** | 6.63 | 7.55 | **53/54** | **53/54** | $0.00 |
 
-### Try a shift handoff
+- **70.5% fewer tokens** than full history (`58,279` tokens saved across `54` cases), while beating **BM25 (`42/54`)** and **full history raw (`50/54`)**.
+- **Cross-session shift aliases (`18` cases):** **`18/18` (`100%`)** with promoted Meko memory vs **`3/18` (`16.7%`)** cold policy-only and **`13/18` (`72.2%`)** BM25.
+- **Paraphrases (`24` cases):** **`23/24` (`95.8%`)** with Meko vs **`17/24` (`70.8%`)** BM25.
+- **Honest trade-off:** Local BM25 is faster (`1.56 s` vs `7.55 s` logged) because it avoids cloud calls and trace writes, but misses `11` more cases on wording shifts and aliases.
 
-Open the [memory lab](https://graincheck.pages.dev/#memory). In an earlier session a synthetic shift lead defined “Quiet lane” as a missing carrier scan. A later steward retrieves that definition with a different agent identity. The note contains no winner or counts. In week 2, policy search alone chose Atlas for slow handoffs. With the note, the analyst found **12 unscanned shipments out of 89 for Cedar**. Switch to week 3 to see two different events produce the same numeric answer.
+### Multi-Scale Curve (`1x / 3x / 10x`, 6 Stratified Cases)
 
-Across 18 shift questions, checked passes rose from **6 without the prior note to 17 with it**. Local keyword search with the same glossary also passed 17. This measures the value of a shared definition. It does not establish that a particular retrieval algorithm is superior.
+Adding `54` realistic, non-contradictory logistics SOPs/bulletins/changelogs (`6 → 18 → 60` documents):
 
-## Run locally
+| Scale | Docs | Full tokens (pass) | BM25 tokens (pass) | Meko tokens (pass) | Full → Meko savings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `1x` | 6 | 7,676 (5/6) | 2,458 (4/6) | **2,704 (6/6)** | **64.8% (2.8×)** |
+| `3x` | 18 | 15,231 (5/6) | 2,425 (4/6) | **2,704 (6/6)** | **82.2% (5.6×)** |
+| `10x` | 60 | 38,916 (5/6) | 2,373 (4/6) | **2,692 (6/6)** | **93.1% (14.5×)** |
 
-Use Node.js 24 or later. The public site replays recorded decisions. The loopback server supports both replay and live execution.
+## Verified Meko Capabilities & Honest Findings
+
+- **Human-gated promotion (`scripts/approve.js --confirm-promote`):** Moves `6` approved shift definitions via `memory_promote` into Collective Memory + Shared Knowledge.
+- **Self-learning loop (`scripts/selflearn.js`):** Queries `selflearning_status`, `selflearning_query_log`, and `selflearning_shortfalls` with explicit string `last: "14d"` (`28` cold searches, `21` zero-result logged) and runs paced `selflearning_verify` replays (`7 s` apart).
+- **Production finding — Auto-extracted memory poisoning:** Running `18` failed `cold` queries before promotion caused Meko to auto-extract `59` unreviewed private memories asserting wrong answers (e.g., `promise-hub-5`: `Blue slip → dispatch` returned under `force_source: "auto"` with `memory: 3, knowledge_base: 0`). Deleting the `59` unpromoted `graincheck:team` memories kept all `6` promoted rules intact, and two-stage governed retrieval restored `promise-hub-5` to `promise` (`OK`) and `18/18` shift aliases.
+- **Week 3 policy update (`scripts/retract-test.js`):** Updating an unpromoted `Slate lane` memory to `scan` while retaining `"Supersedes v2 dispatch definition"` leaked `dispatch` on **`3/6` (`50%`)** cases — reported openly as a real lesson to strip superseded metric identifiers from active rule text.
+- **Trace & Resume (`scripts/resume-demo.js`):** Reloads Analyst SQL rows via SHA-256 `artifact_get` and `conversation_get`, dropping LLM calls from **`3 → 1` (`-66.7%`)** with identical verified output.
+- **Cross-tool shared memory (`scripts/crosstool.js`):** Secondary MCP client (`graincheck:sql-reviewer`) reads promoted `Quiet lane` context (`match_quality: mid`) and verifies the Reviewer SHA-256 artifact inside Meko Project **`GrainCheck ContextCon`** (`ccf51efa-32e4-496e-a99d-dbf953d9fd3d`).
+- **Two-human collaboration:** `contextcon-graincheck-v2` owned by Suneeth with Sai Kushal invited as `Maintainer`; original v1 `contextcon-graincheck` archive preserved untouched (`pilot/`).
+
+## Run Locally
+
+Requires **Node.js 24+**. Replay mode needs zero credentials or database setup.
 
 ```sh
 npm ci
@@ -36,50 +55,49 @@ npm test
 npm start
 ```
 
-Open [localhost](http://127.0.0.1:4589/). Select **Run analysis**, a question and a method. **Recorded replay** needs no credentials. For live local runs, install [Ollama](https://ollama.com/) and start it on its default port. Pull the model with `ollama pull qwen3:4b-instruct-2507-q4_K_M`. Choose Full history or Keyword and select Live.
+Open `http://127.0.0.1:4589/`. The public dashboard replays sealed evidence from `docs/data/benchmark.json` (verified `72` Meko conversations, `216` token acknowledgements, SHA-256 manifest digest).
 
-### Enable live Meko
+### Live Execution (Optional)
 
-Provide a [Meko Cloud API key](https://docs.mekodata.ai/use-meko/api-keys/) with read/write access through **MEKO_API_KEY** in your terminal environment. Never put a key in the webpage or commit it. Restart the local server after setup.
+Create a local gitignored `.env` file:
 
-```sh
-npm run seed
-npm run approve
-npm start
+```dotenv
+MEKO_API_KEY=mko_tkn_...
+MEKO_DATAPACK_NAME=contextcon-graincheck-v2
+# Optional: leave LLM_BASE_URL blank to default to local Ollama (qwen3:4b-instruct-2507-q4_K_M)
+LLM_BASE_URL=
+LLM_MODEL=
+LLM_API_KEY=
+# Optional: leave blank to use built-in node:sqlite; accepts Neon / YugabyteDB / Postgres URLs
+DATABASE_URL=
 ```
 
-The first command creates or reuses a private, owned datapack named `contextcon-graincheck` and indexes six synthetic policy documents. Reserve that datapack for this exercise. The second records six fixed shift-lead approvals, one per conversation. The local file `runs/signoffs.json` stores their identifiers for subsequent sessions. Keep it private. Live Meko calls write synthetic prompts, model choices and token counts to Meko Cloud and use service quota. The public version never calls that server.
+```sh
+npm run probe -- --llm          # Read-only check (0 Meko conversation turns)
+npm run seed                    # Index 6 core policy docs
+npm run approve -- --confirm-promote
+npm run selflearn -- --confirm-promote
+node scripts/measure.js runs/v2 --smoke
+npm run scale
+npm run retract
+npm run resume
+npm run crosstool
+npm run summarize
+```
 
-### Reproduce the comparison
+To run SQL aggregations against PostgreSQL instead of built-in `node:sqlite`, set `DATABASE_URL` and run `npm run seed:pg` (fails closed — never silently falls back to SQLite when `DATABASE_URL` is configured).
 
-With Ollama and Meko configured, run `npm run measure` followed by `npm run summarize`. The first command resumes completed results in `runs/comparison` only when the input, model and code fingerprints agree. Use `node scripts/measure.js runs/another` and `node scripts/summarize.js runs/another` for a fresh sample. The second command rebuilds the report and public evidence, checking receipt counts, memory IDs and distinct sessions. Use an isolated checkout when replacing the published sample. If a network call fails, rerun the measurement command. Successful cases are retained. Transient attempts are outside completed-run timings.
+## Project Guide
 
-## Method
-
-* **Steward** selects a metric from the request and policy context. The metric binds to an event flag, unit of analysis and eligible population in a reviewed contract.
-* **Analyst** chooses the grouping. A constrained SQLite query calculates candidate rows from 900 orders and 2,269 item lines. Week and sample threshold are parsed directly from the request.
-* **Reviewer** chooses count or rate. The ranking tool enforces the minimum sample and breaks ties alphabetically.
-* **Verification** checks explicit grouping and ranking words, then recomputes the query without another model call. It cannot fix an incorrect metric. An independent row scan scores both raw and checked outputs. Passing requires the specified policy, grouping, week, ranking and exact winning name, numerator and denominator.
-
-The full-history condition carries all six policies, six glossary entries and the preceding decisions and results. The local control uses exact-phrase and word-overlap search. Meko uses hybrid knowledge search on the requested phrase or a prior approved memory for a shift term. Shift terms and search phrases are supplied as structured case metadata. A pinned conversation and memory ID scope each shift lookup. The experiment tests reuse of an explicit correction, not discovery of unknown aliases. Subsequent roles receive compact handoffs in process. Three model calls are recorded against a new Meko conversation with token tracking. Logging overlaps inference. [Meko tool reference](https://docs.mekodata.ai/reference/mcp-server/)
-
-The [published evidence](docs/data/benchmark.json) includes 54 full-history runs, 54 keyword runs, 54 Meko runs and 18 Meko runs with memory withheld. We rotate method order, use a fixed seed and temperature zero, and count model-reported input plus output tokens. One warm-up, indexing, signoff and initial connection are excluded. Model API spend was zero with local inference. Hardware, power and service quota are separate. These templated questions form a development set with one completed run per condition. Results can vary by model build, hardware, retrieval and network.
-
-On the 12 questions shared with our [pilot](pilot/README.md), Meko improved from 8 to 12 passes and mean time fell from 15.76 to 7.23 seconds. The updated pipeline uses shorter choices, typed filters, one retrieval per task and overlapping trace writes. Multiple changes were made together. The [pilot report](pilot/RESULTS.md) and `node pilot/replay.js dispatch-carrier` preserve the original experiment.
-
-## Project guide
-
-| Directory | Contents |
+| Path | Contents |
 | --- | --- |
-| [src/](src/) | Agent decisions, synthetic orders, SQL, scoring and the local server |
-| [src/meko/](src/meko/) | Meko Cloud setup, MCP client, memory retrieval and token tracking |
-| [scripts/](scripts/) | Seed policies, approve shift notes, measure runs and build the report |
-| [tests/](tests/) | Automated checks for the agents, evidence and public replay |
-| [docs/](docs/) | Static site for Cloudflare Pages and GitHub Pages |
-| [docs/assets/](docs/assets/) | Dashboard code, styles, images and licensed font |
-| [docs/data/](docs/data/) | Published decisions and benchmark evidence |
-| [docs/media/](docs/media/) | Captioned demo video |
-| [reports/](reports/) | Results for the 54-question benchmark |
-| [pilot/](pilot/) | Original 12-question experiment, replay and results |
+| [src/](src/) | Engine (BM25, OpenAI-compat + Ollama), independent `oracle()`, `audit()`, optional `pg` adapter (`db.js`), `60`-doc corpus (`corpus.js`), loopback server |
+| [src/meko/](src/meko/) | Shared `Owner`/`Maintainer` datapack lookup, two-stage governed MCP relay (`reasoning`, `plan`, `seed`, `artifact_put`/`get`, `selflearning_*`, zero deprecated `scope`) |
+| [scripts/](scripts/) | `probe`, `setup`, `approve`, `measure`, `selflearn`, `scale`, `retract-test`, `resume-demo`, `crosstool`, `seed-pg`, `summarize` |
+| [tests/](tests/) | `23` automated tests (`benchmark.test.js`, `round.test.js`, `site.test.js`, `upgrade.test.js`) |
+| [docs/](docs/) | Zero-framework static replay site on Cloudflare Pages |
+| [presentation/](presentation/) | 9-slide ContextCon presentation HTML & exported PDF |
+| [reports/](reports/) | Sealed v2 benchmark tables & findings (`BENCHMARK.md`) |
+| [pilot/](pilot/) | Preserved original 12-question experiment |
 
-Built for [ContextCon Theme 08](https://www.hackerearth.com/lp/challenges/contextcon#themes). The 81-second walkthrough uses captured application states from a live run and recorded comparisons, edited for timing, with synthetic narration. The dashboard bundles [Inter](docs/assets/FONT-LICENSE.txt) locally. No application analytics, cookies or account are needed for replay.
+Licensed under the [MIT License](LICENSE). Built for **ContextCon 2027 · Theme 08 (Token Efficiency)**.

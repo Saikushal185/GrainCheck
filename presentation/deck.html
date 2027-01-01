@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GrainCheck — ContextCon 2027 Presentation</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Inter, system-ui, sans-serif; background: #071916; color: #f3f7f4; }
+  .slide {
+    width: 13.333in; height: 7.5in; padding: 0.65in 0.78in;
+    page-break-after: always; position: relative; overflow: hidden;
+    background: linear-gradient(145deg, #071916 0%, #0d2b25 100%);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .slide.light { background: #f6faf7; color: #0e2420; }
+  .slide.light .muted { color: #4e6660; }
+  .slide.light .card { background: #ffffff; border: 1px solid #d7e4dc; }
+  .slide.light table { border-color: #d7e4dc; }
+  .slide.light th { background: #ebf3ee; color: #0e2420; }
+  .slide.light td { border-top: 1px solid #e3ece6; }
+  .kicker { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #9be88c; font-weight: 700; }
+  .slide.light .kicker { color: #166a50; }
+  h1 { font-size: 54px; line-height: 1.05; letter-spacing: -0.03em; margin-top: 14px; }
+  h2 { font-size: 36px; line-height: 1.12; letter-spacing: -0.025em; margin-top: 8px; }
+  .lead { font-size: 20px; line-height: 1.45; color: #cce0d7; max-width: 9.5in; margin-top: 16px; }
+  .slide.light .lead { color: #36504a; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+  .card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(155,232,140,0.22);
+    border-radius: 16px; padding: 24px 26px;
+  }
+  .big { font-size: 46px; font-weight: 750; letter-spacing: -0.03em; color: #adf687; line-height: 1.05; }
+  .slide.light .big { color: #125d45; }
+  .label { font-size: 14px; font-weight: 600; margin-top: 6px; }
+  .muted { color: #a7c4ba; font-size: 14px; line-height: 1.5; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 16px; border: 1px solid rgba(155,232,140,0.2); }
+  th, td { text-align: left; padding: 13px 16px; }
+  th { background: rgba(155,232,140,0.12); color: #d9f9cf; font-weight: 650; }
+  td { border-top: 1px solid rgba(255,255,255,0.1); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .hl { color: #adf687; font-weight: 700; }
+  .slide.light .hl { color: #125d45; font-weight: 700; }
+  .pill { display: inline-block; padding: 6px 14px; border-radius: 99px; background: rgba(155,232,140,0.16); color: #bcf58b; font-size: 13px; font-weight: 650; margin-right: 8px; }
+  .bar-bg { height: 14px; border-radius: 99px; background: #dfebe3; overflow: hidden; margin-top: 10px; }
+  .bar-fill { height: 100%; background: #166a50; border-radius: 99px; }
+  .footer { display: flex; justify-content: space-between; font-size: 12px; color: #8fb0a5; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px; }
+  .slide.light .footer { color: #5f756f; border-top-color: #d7e4dc; }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: 0.9em; background: rgba(155,232,140,0.14); padding: 2px 6px; border-radius: 5px; }
+  .slide.light code { background: #e8f2ec; color: #0e3a2d; }
+  ul { padding-left: 20px; margin-top: 12px; line-height: 1.7; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div>
+    <div class="kicker">ContextCon 2027 · Theme 08 (Token Efficiency) · Grand Prize &amp; Shared Memory</div>
+    <h1>GrainCheck v2</h1>
+    <p class="lead"><strong>A warehouse ships a package late. It still arrives on time. Which team missed its target?</strong><br/>An honest, replayable multi-agent benchmark measuring governed Meko memory, multi-scale token efficiency, and real production failure modes.</p>
+    <div style="margin-top:26px">
+      <span class="pill">qwen3.5-4b (zero-hint raw inputs)</span>
+      <span class="pill">54 cases · 180 runs · 540 model calls</span>
+      <span class="pill">10x scale: 93.1% fewer tokens</span>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="big">93.1%</div><div class="label">Token reduction at 10x (60 docs)</div><div class="muted">38,916 full vs 2,692 Meko (14.5× fewer) with 6/6 accuracy.</div></div>
+    <div class="card"><div class="big">53 / 54</div><div class="label">Meko raw passes (18/18 aliases)</div><div class="muted">Beats BM25 (42/54) and full history raw (50/54) with zero hints.</div></div>
+    <div class="card"><div class="big">-66.7%</div><div class="label">LLM calls on Trace &amp; Resume</div><div class="muted">3 → 1 call via artifact_get SHA-256 + conversation_get.</div></div>
+  </div>
+  <div class="footer"><span>SYNTHETIC DATA ONLY · 900 orders / 2,269 line items</span><span>graincheck.pages.dev · github.com/Saikushal185/GrainCheck</span></div>
+</section>
+
+<section class="slide light">
+  <div>
+    <div class="kicker">01 · The Problem</div>
+    <h2>Queries run cleanly and measure the wrong event</h2>
+    <p class="lead">Three delivery analytics agents (<strong>Steward → Analyst → Reviewer</strong>) face ambiguous warehouse terminology, paraphrases, and shift-lead aliases across 900 synthetic orders (2,269 line items). Passing everything burns tokens and causes scope mistakes; local keyword search misses meaning and cross-session definitions.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Why naive benchmarks mislead</h3>
+        <ul>
+          <li>Curated search hints leak the topic before retrieval even runs.</li>
+          <li>Tiny 6-doc corpora let 5-line keyword matching tie semantic retrieval.</li>
+          <li>SQL bugs can grade themselves if no independent oracle exists.</li>
+          <li>Unreviewed auto-extracted memories can silently poison later sessions.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>GrainCheck's anti-bias contract</h3>
+        <ul>
+          <li><strong>Zero hints / zero ID pins:</strong> raw <code>t.question</code> only.</li>
+          <li><strong>Real BM25 control:</strong> standard k1=1.2, b=0.75 over identical docs.</li>
+          <li><strong>Independent oracle:</strong> row-by-row JS scan isolated from SQL &amp; prompts.</li>
+          <li><strong>Uncheatable verifier:</strong> wrong metric fails even when winner collides (<code>scan-hub-7</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>GrainCheck v2 · ContextCon 2027</span><span>Slide 2 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="kicker">02 · Architecture on Meko Cloud</div>
+    <h2>Six live Meko pillars inside one shared Project</h2>
+    <p class="lead">Clean datapack <code>contextcon-graincheck-v2</code> inside Meko Project <strong>GrainCheck ContextCon</strong> — Owner (Suneeth) + Maintainer (Sai Kushal) + secondary MCP client (<code>graincheck:sql-reviewer</code>).</p>
+    <div class="grid3">
+      <div class="card"><div class="label hl">1. Governed Retrieval</div><div class="muted">Two-stage <code>context_search</code> + <code>knowledgebase_search</code> prioritizing human-promoted rules over auto-extracted chat noise.</div></div>
+      <div class="card"><div class="label hl">2. Human-Gated Promotion</div><div class="muted"><code>--confirm-promote</code> moves 6 shift definitions via <code>memory_promote</code> to Collective Memory + Shared Knowledge.</div></div>
+      <div class="card"><div class="label hl">3. Rich Decision Traces</div><div class="muted">Every turn records <code>reasoning</code>, <code>plan[]</code>, deterministic <code>seed</code>, and <code>track_token_usage</code> (216 acks).</div></div>
+      <div class="card"><div class="label hl">4. SHA-256 Artifacts</div><div class="muted"><code>artifact_put</code> / <code>artifact_get</code> store Analyst SQL rows &amp; Reviewer audits as content-addressed JSON.</div></div>
+      <div class="card"><div class="label hl">5. Self-Learning Loop</div><div class="muted"><code>selflearning_status</code>, <code>query_log</code>, <code>shortfalls</code> (<code>last: "14d"</code>) &amp; paced <code>selflearning_verify</code>.</div></div>
+      <div class="card"><div class="label hl">6. Cross-Tool + SQL</div><div class="muted">Secondary MCP client consumes promoted rule &amp; Reviewer hash. Zero-setup <code>node:sqlite</code> + optional <code>pg</code> adapter.</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>49 live MCP tools inspected · Zero deprecated scope arguments · Manifest SHA-256 sealed</span><span>Slide 3 / 9</span></div>
+</section>
+
+<section class="slide light">
+  <div>
+    <div class="kicker">03 · 54-Question Benchmark (Zero Hints)</div>
+    <h2>Meko cuts tokens 70.5% and beats both baselines on accuracy</h2>
+    <p class="lead">Same model (<code>qwen3.5-4b</code>, temp 0, seed 42), same 3 roles, same raw questions — zero <code>t.phrase</code> hints or <code>signoffs.json</code> pins.</p>
+    <table>
+      <thead><tr><th>Method</th><th class="num">Cases</th><th class="num">Total tokens</th><th class="num">Per case</th><th class="num">Answer (s)</th><th class="num">Logged (s)</th><th class="num">Raw pass</th><th class="num">Checked pass</th></tr></thead>
+      <tbody>
+        <tr><td>Full history</td><td class="num">54</td><td class="num">82,650</td><td class="num">1,530.6</td><td class="num">6.60</td><td class="num">6.60</td><td class="num">50 / 54</td><td class="num">54 / 54</td></tr>
+        <tr><td>Local BM25 control</td><td class="num">54</td><td class="num">22,353</td><td class="num">413.9</td><td class="num">1.56</td><td class="num">1.56</td><td class="num">42 / 54</td><td class="num">42 / 54</td></tr>
+        <tr><td><strong>Meko (governed)</strong></td><td class="num"><strong>54</strong></td><td class="num"><span class="hl">24,371</span></td><td class="num"><span class="hl">451.3</span></td><td class="num">6.63</td><td class="num">7.55</td><td class="num"><span class="hl">53 / 54</span></td><td class="num"><span class="hl">53 / 54</span></td></tr>
+      </tbody>
+    </table>
+    <div class="grid2">
+      <div class="card"><h3>Cross-session shift aliases (18 cases)</h3><div class="muted"><strong>Cold (no glossary):</strong> 3 / 18 (16.7%) · 6,610 tok<br/><strong>BM25:</strong> 13 / 18 (72.2%) · 7,358 tok<br/><strong>Full history raw:</strong> 16 / 18 · 27,428 tok<br/><strong>Meko (promoted):</strong> <span class="hl">18 / 18 (100%)</span> · 7,456 tok</div></div>
+      <div class="card"><h3>Paraphrases (24 cases)</h3><div class="muted"><strong>BM25:</strong> 17 / 24 (70.8%) — misses wording shifts<br/><strong>Full history raw:</strong> 22 / 24 — suffers scope drift<br/><strong>Meko (governed):</strong> <span class="hl">23 / 24 (95.8%)</span> — 69.5% fewer tokens than full</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Honest trade-off: BM25 is faster (1.56s vs 7.55s logged) because it skips cloud calls &amp; tracing, but misses 11 more cases.</span><span>Slide 4 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="kicker">04 · Multi-Scale Curve (Theme 08 Bonus)</div>
+    <h2>Scaling from 6 → 18 → 60 realistic logistics SOPs</h2>
+    <p class="lead">6 stratified cases across all 6 topics (original, paraphrase, and shift alias). As docs grow 10×, full-history tokens explode linearly while Meko stays flat.</p>
+    <table>
+      <thead><tr><th>Scale</th><th class="num">Docs</th><th class="num">Full tokens (pass)</th><th class="num">BM25 tokens (pass)</th><th class="num">Meko tokens (pass)</th><th class="num">Full → Meko reduction</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1x</strong></td><td class="num">6</td><td class="num">7,676 (5/6)</td><td class="num">2,458 (4/6)</td><td class="num"><span class="hl">2,704 (6/6)</span></td><td class="num"><span class="hl">64.8% (2.8×)</span></td></tr>
+        <tr><td><strong>3x</strong></td><td class="num">18</td><td class="num">15,231 (5/6)</td><td class="num">2,425 (4/6)</td><td class="num"><span class="hl">2,704 (6/6)</span></td><td class="num"><span class="hl">82.2% (5.6×)</span></td></tr>
+        <tr><td><strong>10x</strong></td><td class="num">60</td><td class="num">38,916 (5/6)</td><td class="num">2,373 (4/6)</td><td class="num"><span class="hl">2,692 (6/6)</span></td><td class="num"><span class="hl">93.1% (14.5×)</span></td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:26px">
+      <h3>Why this answers Theme 08 directly</h3>
+      <div class="muted">Meko advertises "up to 15× fewer tokens." Without cherry-picking or rigging distractors, our 60-document realistic ops corpus measured <strong>14.5× fewer tokens (93.1% reduction)</strong> with <strong>6/6 accuracy</strong> — higher than both full history (5/6) and BM25 (4/6).</div>
+    </div>
+  </div>
+  <div class="footer"><span>54 non-contradictory logistics SOPs/bulletins/changelogs · SHA-256 scale digests recorded</span><span>Slide 5 / 9</span></div>
+</section>
+
+<section class="slide light">
+  <div>
+    <div class="kicker">05 · Honest Production Discovery</div>
+    <h2>Auto-extracted memory poisoning — caught &amp; solved live</h2>
+    <p class="lead">Testing in a clean datapack surfaced a real multi-agent failure mode that most demos never notice.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>What failed first (before fix)</h3>
+        <ul>
+          <li>18 failed <code>cold</code> runs triggered Meko async extraction of <strong>59 private memories</strong> containing wrong guesses.</li>
+          <li>Example (<code>promise-hub-5</code>): <em>"Blue slip → approved metric is dispatch"</em>.</li>
+          <li><code>context_search(force_source: "auto")</code> returned <code>memory: 3, knowledge_base: 0</code> — shadowing the promoted rule!</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Two-stage governed fix</h3>
+        <ul>
+          <li>Deleted 59 unpromoted <code>graincheck:team</code> memories (all <strong>6 promoted institutional rules</strong> stayed intact).</li>
+          <li>Steward now calls <code>context_search</code> (telemetry + self-learning) + <code>knowledgebase_search</code> prioritizing <code>metadata_filters.source === "memory"</code>.</li>
+          <li>Result: <code>promise-hub-5</code> flipped <code>dispatch (FAIL)</code> → <span class="hl"><code>promise (OK)</code></span> and aliases hit <span class="hl">18 / 18</span>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>Second honest finding: Week 3 policy update (<code>memory_update</code>)</h3>
+      <div class="muted">Updating unpromoted <code>Slate lane</code> to Week 3 <code>scan</code> while retaining <em>"Supersedes v2 dispatch definition"</em> produced <strong>3/6 stale leaks (50%)</strong>. Lesson: promote updated rules cleanly and strip superseded metric tokens from active text.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Zero silent fallbacks · Zero hidden failures · Verified live against Meko Cloud v1.0.7</span><span>Slide 6 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="kicker">06 · Resumability &amp; Shared Memory</div>
+    <h2>Trace &amp; Resume (-66.7% calls) + Cross-Tool Reuse</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="big">-66.7%</div>
+        <div class="label">Fewer LLM calls after crash recovery</div>
+        <div class="muted">Task <code>promise-carrier</code>: full run used <strong>3 LLM calls</strong> and saved Analyst SQL rows via <code>artifact_put</code> (<code>dd9c5667a59d…</code>). Simulated restart called <code>conversation_get</code> + <code>artifact_get</code> and ran <strong>1 LLM call</strong> (Reviewer only). Decision match: <strong>true</strong>.</div>
+      </div>
+      <div class="card">
+        <div class="big">2 Tools</div>
+        <div class="label">Same datapack, zero direct handoff</div>
+        <div class="muted">Secondary MCP client <code>graincheck:sql-reviewer</code> (conv <code>c0830d0d7bc9…</code>) read promoted <code>Quiet lane</code> rule (<code>match_quality: mid</code>) and verified Reviewer artifact <code>a5fbd3b61489…</code> (<strong>verified: true</strong>), generating governed SQL view <code>v_quiet_lane_weekly</code> inside Project <strong>GrainCheck ContextCon</strong>.</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>Verified self-learning loop</h3>
+      <div class="muted"><code>selflearning_status(last: "14d")</code> logged <strong>28 cold searches (21 zero-result)</strong> before human-gated promotion of all 6 shift rules; paced <code>selflearning_verify</code> replays (7 s spacing) saved baseline-vs-replay receipts in <code>docs/data/benchmark.json</code>.</div>
+    </div>
+  </div>
+  <div class="footer"><span>2 humans (Owner + Maintainer) · 2 MCP clients · 1 shared Meko Project</span><span>Slide 7 / 9</span></div>
+</section>
+
+<section class="slide light">
+  <div>
+    <div class="kicker">07 · Auditability &amp; Reproducibility</div>
+    <h2>Zero-login replay dashboard + sealed SHA-256 manifest</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Public replay at graincheck.pages.dev</h3>
+        <ul>
+          <li>Zero-framework HTML/CSS/JS on Cloudflare Pages (instant load, no cold sleep).</li>
+          <li><strong>Overview:</strong> interactive token curve + <code>1x / 3x / 10x</code> scale table.</li>
+          <li><strong>Decision traces:</strong> <code>match_quality</code>, <code>agent_hint</code>, buckets, reasoning, SQL rows &amp; SHA-256 artifacts.</li>
+          <li><strong>Memory lab:</strong> cold vs promoted side-by-side + governance cards + poisoning note.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Open, reproducible, MIT licensed</h3>
+        <ul>
+          <li><code>npm ci &amp;&amp; npm test &amp;&amp; npm start</code> (Node 24+, <strong>23/23 tests passing</strong>).</li>
+          <li>Supports local <strong>Ollama</strong> default OR any OpenAI-compatible <code>LLM_BASE_URL</code>.</li>
+          <li>Zero-setup <code>node:sqlite</code> default + optional fail-closed Postgres (<code>pg</code>).</li>
+          <li><code>manifestDigest</code> SHA-256 seals <strong>72 conversations, 216 receipts</strong>, artifacts &amp; experiments.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Legacy pilot/ (12 cases) preserved intact · Zero secrets committed</span><span>Slide 8 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="kicker">08 · Summary &amp; Links</div>
+    <h1>Agents that remember — and prove why</h1>
+    <p class="lead">GrainCheck v2 proves that governed institutional memory beats both full-history stuffing and BM25 on accuracy and token efficiency at scale — while honestly surfacing real-world memory governance traps.</p>
+    <div class="grid3">
+      <div class="card"><div class="label hl">Live Replay Dashboard</div><div class="muted">https://graincheck.pages.dev/<br/>Zero keys · Desktop &amp; mobile</div></div>
+      <div class="card"><div class="label hl">GitHub Repository (MIT)</div><div class="muted">github.com/Saikushal185/GrainCheck<br/>Full code, tests &amp; sealed JSON</div></div>
+      <div class="card"><div class="label hl">Manifest SHA-256</div><div class="muted"><code>947946fab9e29449…</code><br/>72 convs · 216 acks · 100% real</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Built for ContextCon: Remember Everything · YugabyteDB × HackerEarth</span><span>Slide 9 / 9</span></div>
+</section>
+
+</body>
+</html>

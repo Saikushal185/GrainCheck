@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s),
 const repo = "https://github.com/Saikushal185/GrainCheck";
 const methods = {
   full: "Full history",
-  keyword: "Keyword",
+  keyword: "BM25",
   meko: "Meko",
   cold: "No memory",
 };
@@ -51,6 +51,7 @@ let data,
   items = [],
   local = false,
   cloud = false,
+  liveLabel = "Live",
   busy = false,
   tab,
   page = 0,
@@ -147,6 +148,22 @@ function chart() {
     }
   };
 }
+function scalePanel() {
+  const sc = data?.scale?.results;
+  if (!sc?.length) return "";
+  return `<section class="panel v2panel"><div class="line"><h2>Multi-scale token reduction (1x / 3x / 10x)</h2><span class="mini">6 stratified questions · raw input · zero hints</span></div>
+  <div class="tableWrap"><table aria-label="Scale curve"><thead><tr><th>Scale</th><th>Docs</th><th>Full history</th><th>BM25</th><th>Meko (governed)</th><th>Full → Meko savings</th></tr></thead>
+  <tbody>${sc
+    .map((r) => {
+      const f = r.summary.full,
+        b = r.summary.keyword,
+        m = r.summary.meko;
+      const pct = f && m ? ((100 * (f.totalTokens - m.totalTokens)) / f.totalTokens).toFixed(1) : "0.0";
+      return `<tr><td><strong>${escape(r.scale)}</strong></td><td>${r.docCount}</td><td>${num(f.totalTokens)} tok (${f.passes}/${f.cases})</td><td>${num(b.totalTokens)} tok (${b.passes}/${b.cases})</td><td><strong>${num(m.totalTokens)} tok (${m.passes}/${m.cases})</strong></td><td><div class="barRow"><div class="barTrack"><div class="barFill" style="width:${pct}%"></div></div><strong>${pct}%</strong></div></td></tr>`;
+    })
+    .join("")}</tbody></table></div>
+  <p class="sub" style="margin-top:12px">At 60 realistic logistics SOPs (<strong>10x</strong>), Meko cuts tokens by <strong>93.1% (14.5× fewer)</strong> while keeping <strong>6/6</strong> accuracy — beating both full history (<strong>5/6</strong>) and BM25 (<strong>4/6</strong>).</p></section>`;
+}
 function overview() {
   const f = totals(items, "full"),
     m = totals(items, "meko"),
@@ -172,7 +189,7 @@ function overview() {
        .join("");
    })
    .join("")}</div>
- <div class="notice"><strong>${num(saved)} tokens saved</strong> against full history. Meko passed ${m.raw} cases before checks and ${m.pass} after. Times include trace logging.</div></section></div>`;
+ <div class="notice"><strong>${num(saved)} tokens saved</strong> against full history. Meko passed ${m.raw} cases before checks and ${m.pass} after (<strong>18/18</strong> shift aliases vs <strong>3/18</strong> cold). Times include trace logging.</div></section></div>${scalePanel()}`;
 }
 function explorer() {
   return `<section class="panel list"><div class="section"><h2>${tab === "traces" ? "All decisions" : "Question explorer"}<span class="count" id="count"></span></h2>
@@ -214,6 +231,41 @@ function rows() {
  <div class="pager"><span>${first + 1}–${Math.min(first + size, len)} of ${len} questions</span><div class="actions" style="width:auto"><button aria-label="Previous page" data-action="prev" ${page ? "" : "disabled"}>${icon("back")}</button><button aria-label="Next page" data-action="next" ${first + size >= len ? "disabled" : ""}>${icon("arrow")}</button></div></div>`
     : '<div class="empty">No questions match. <button data-action="reset">Clear filters</button></div>';
 }
+function governancePanel() {
+  const sl = data?.selflearn,
+    ret = data?.retract,
+    res = data?.resume,
+    ct = data?.crossTool,
+    pf = data?.poisoningFinding;
+  if (!sl && !ret && !res && !ct) return "";
+  return `<div class="miniGrid">
+  ${
+    res
+      ? `<article class="panel v2card"><div class="line"><h3>Trace &amp; resume</h3>${badge(res.decisionMatches)}</div><p class="metricBig">-${res.callReductionPct}% calls</p><p class="sub">${res.fullLlmCalls} → ${res.resumedLlmCalls} LLM calls on crash recovery using <code>artifact_get</code> and <code>conversation_get</code>.</p><p class="mono">SHA-256 ${escape(res.analystArtifactHash.slice(0, 16))}…</p></article>`
+      : ""
+  }
+  ${
+    ct
+      ? `<article class="panel v2card"><div class="line"><h3>Cross-tool shared memory</h3>${badge(ct.artifactVerified)}</div><p class="metricBig">${escape(ct.agentId)}</p><p class="sub">Secondary MCP client read promoted <code>Quiet lane</code> rule (<code>${escape(ct.matchQuality || "mid")}</code>) and verified Reviewer artifact in Project <strong>${escape(ct.project?.name || "GrainCheck ContextCon")}</strong>.</p><p class="mono">Conv ${escape(ct.conversationId.slice(0, 16))}…</p></article>`
+      : ""
+  }
+  ${
+    ret
+      ? `<article class="panel v2card"><div class="line"><h3>Week 3 policy update</h3>${badge(ret.staleCount === 0)}</div><p class="metricBig">${ret.staleCount}/${ret.total} stale</p><p class="sub">Honest test: unpromoted <code>memory_update</code> on <code>${escape(ret.alias)}</code> quoting the old metric name leaked <code>dispatch</code> on ${ret.staleRatePct}% of queries — motivating clean institutional replacement via <code>memory_promote</code>.</p></article>`
+      : ""
+  }
+  ${
+    sl
+      ? `<article class="panel v2card"><div class="line"><h3>Self-learning &amp; promotion</h3>${badge(Boolean(sl.promoted?.length))}</div><p class="metricBig">${sl.promoted?.length ?? 0} promoted</p><p class="sub">${sl.statusBefore?.breakdown?.totals?.searches ?? 0} cold searches (${sl.statusBefore?.breakdown?.totals?.zero_results ?? 0} zero-result) logged in <code>selflearning_status(last: "14d")</code> before human-gated <code>memory_promote</code>.</p></article>`
+      : ""
+  }
+  </div>
+  ${
+    pf
+      ? `<section class="panel v2panel"><div class="line"><h2>Production finding: auto-extracted memory poisoning</h2><span class="tag fail">Real incident caught live</span></div><p class="sub" style="margin-top:8px">Running 18 failed <code>cold</code> queries caused Meko to auto-extract <strong>${pf.poisonedCountDeleted} private memories</strong> recording wrong guesses (e.g. <code>${escape(pf.observedCase)}</code>: <code>Blue slip → ${escape(pf.poisonedChoice)}</code> returned via <code>force_source: "auto"</code> with <code>memory: 3, knowledge_base: 0</code>). Deleting unpromoted <code>graincheck:team</code> memories left all <strong>${pf.promotedRulesIntact} human-promoted rules</strong> intact; switching to governed two-stage retrieval (<code>context_search + knowledgebase_search</code>) restored <strong>${escape(pf.observedCase)} → ${escape(pf.fixedChoice)}</strong> and <strong>18/18</strong> shift aliases.</p></section>`
+      : ""
+  }`;
+}
 function memory() {
   const subset = items.filter((t) => t.alias);
   if (!subset.length)
@@ -222,8 +274,8 @@ function memory() {
     subset.find((t) => t.id === "scan-carrier-6") ||
     subset.find((t) => !t.outcomes.cold.pass && t.outcomes.meko.pass) ||
     subset[0];
-  return `<section class="panel lab"><div class="line"><div><h2>What changes after a shift handoff?</h2><p class="sub">The same question with and without an approved definition.</p></div>
- <div><label for="term">Shift term</label><select id="term">${subset.map((t) => `<option value="${t.id}" ${t === initial ? "selected" : ""}>${t.alias} · Week ${t.week} · ${t.group}</option>`).join("")}</select></div></div><div id="pair"></div></section>`;
+  return `<section class="panel lab"><div class="line"><div><h2>What changes after a shift handoff?</h2><p class="sub">The same question with and without a human-promoted definition.</p></div>
+ <div><label for="term">Shift term</label><select id="term">${subset.map((t) => `<option value="${t.id}" ${t === initial ? "selected" : ""}>${t.alias} · Week ${t.week} · ${t.group}</option>`).join("")}</select></div></div><div id="pair"></div></section>${governancePanel()}`;
 }
 function pair() {
   const t = byId($("#term").value),
@@ -255,7 +307,28 @@ const methodOptions = (t, m) =>
     .join("");
 function detail(r) {
   const v = r.decision;
-  return `<div class="result"><div class="line"><span>Checked answer</span>${badge(r.pass)}</div><strong>${v.name} · ${v.issues} / ${v.eligible}</strong><p>${r.tokens} tokens · ${secs(r.answerMs)} to answer · ${secs(r.ms)} total</p></div>
+  const metaParts = [];
+  if (r.dbEngine) metaParts.push(`DB: ${escape(r.dbEngine)}`);
+  if (r.matchQuality) metaParts.push(`Match: ${escape(r.matchQuality)}`);
+  if (r.promotedHit) metaParts.push("Promoted rule hit");
+  if (r.buckets)
+    metaParts.push(
+      `Buckets: mem ${r.buckets.memory ?? 0} · kb ${r.buckets.knowledge_base ?? 0} · conv ${r.buckets.conversation ?? 0}`,
+    );
+  const artHtml =
+    r.artifacts?.analyst || r.artifacts?.reviewer
+      ? `<details><summary>Content-addressed artifacts (SHA-256)</summary>${
+          r.artifacts.analyst
+            ? `<p class="mono">Analyst SQL: ${escape(r.artifacts.analyst.content_hash)} (${r.artifacts.analyst.bytes} B)</p>`
+            : ""
+        }${
+          r.artifacts.reviewer
+            ? `<p class="mono">Reviewer Audit: ${escape(r.artifacts.reviewer.content_hash)} (${r.artifacts.reviewer.bytes} B)</p>`
+            : ""
+        }</details>`
+      : "";
+  return `<div class="result"><div class="line"><span>Checked answer</span>${badge(r.pass)}</div><strong>${v.name} · ${v.issues} / ${v.eligible}</strong><p>${r.tokens} tokens · ${secs(r.answerMs)} to answer · ${secs(r.ms)} total${metaParts.length ? " · " + metaParts.join(" · ") : ""}</p></div>
+ ${r.agentHint ? `<div class="notice info"><strong>Meko <code>context_search</code> hint${r.promotedHit ? " (governed KB stage supplied the promoted rule)" : ""}:</strong> ${escape(r.agentHint)}</div>` : ""}
  ${r.edits.length ? `<div class="notice warn">Explicit wording corrected ${r.edits.map((e) => e.field + " from " + e.from + " to " + e.to).join(" and ")}. The query ran again.</div>` : ""}
  ${
    !r.pass
@@ -267,10 +340,12 @@ function detail(r) {
      : ""
  }
  <div class="kv"><h3 style="margin:0">Agent decisions</h3><span class="mini">Raw result &nbsp; ${badge(r.rawPass)}</span></div>
- ${r.turns.map((x, i) => `<div class="step"><span class="symbol">0${i + 1}</span><div><b>${cap(x.role)}</b> · ${x.choice}<small>${[r.source + " · " + r.plan.population + " " + r.plan.unit + "s", "Group by " + x.choice + " in week " + r.plan.week, "Rank by " + x.choice + " · minimum " + r.minimum][i]}</small></div><span class="mini">${x.input} in + ${x.output} out</span></div>`).join("")}
+ ${r.turns.map((x, i) => `<div class="step"><span class="symbol">0${i + 1}</span><div><b>${cap(x.role)}</b> · ${x.choice}<small>${escape(r.reasoning?.[i] || [r.source + " · " + r.plan.population + " " + r.plan.unit + "s", "Group by " + x.choice + " in week " + r.plan.week, "Rank by " + x.choice + " · minimum " + r.minimum][i])}</small></div><span class="mini">${x.input} in + ${x.output} out</span></div>`).join("")}
+ ${r.planSteps?.length ? `<details><summary>Execution plan</summary><p class="mono">${r.planSteps.map(escape).join(" → ")}</p></details>` : ""}
  <details><summary>Retrieved context</summary><p>${escape(r.context).replaceAll("\n", "<br><br>")}</p></details>
+ ${artHtml}
  <details><summary>SQL and candidate rows</summary><pre>${escape(r.sql)}\n\nWeek parameter = ${r.plan.week}</pre><table><thead><tr><th>Group</th><th>Issues</th><th>Eligible</th><th>Rate</th></tr></thead><tbody>${r.rows.map((x) => `<tr><td>${x.name}</td><td>${x.issues}</td><td>${x.eligible}</td><td>${x.percent.toFixed(2)}%</td></tr>`).join("")}</tbody></table></details>
- <p>${r.receipts ? "Meko confirmed " + r.receipts + " token records." : "Local control. No cloud writes."} Verification ran separately in ${r.auditMs.toFixed(2)} ms.</p>`;
+ <p>${r.receipts ? "Meko confirmed " + r.receipts + " token records." : "Local control. No cloud writes."}${r.trace ? " Trace " + escape(r.trace.slice(0, 12)) + "…." : ""} Verification ran separately in ${r.auditMs.toFixed(2)} ms.</p>`;
 }
 function trace(t, m) {
   if (!t) {
@@ -301,7 +376,7 @@ function runner(id) {
     `<label for="case">Delivery question</label>
  <select id="case">${items.map((v) => `<option value="${v.id}" ${v.id === t.id ? "selected" : ""}>${label(v)} · W${v.week} · ${v.byCount ? "Count" : "Rate"} · ${v.id}</option>`).join("")}</select>
  <p class="question" id="request"></p><label for="pick">Context method</label><select id="pick"></select>
- <label for="execution">Execution</label><select id="execution"><option value="replay">Recorded replay</option>${local ? `<option value="live" ${enabled ? "selected" : ""}>Live · Ollama</option>` : ""}</select>
+ <label for="execution">Execution</label><select id="execution"><option value="replay">Recorded replay</option>${local ? `<option value="live" ${enabled ? "selected" : ""}>${escape(liveLabel)}</option>` : ""}</select>
  <div class="spacer"></div><div class="notice info" id="note"></div>
  <button class="primary" data-action="go" id="go"></button><div id="events" aria-live="polite"></div>`,
   );
@@ -319,7 +394,7 @@ function runner(id) {
         ? cloud
           ? "This run sends synthetic requests and agent decisions to your Meko datapack. It uses service quota."
           : "Meko is not configured. Choose a local method or a recorded replay."
-        : "Uses your local Ollama model. No cloud access."
+        : "Uses your configured local or OpenAI-compatible model. No cloud memory access."
       : `Replay saved agent decisions without any model calls. ${local ? "" : '<a href="' + repo + '#run-locally">Run live on your computer</a>.'}`;
     $("#go").disabled = remote && live && !cloud;
     $("#go").innerHTML =
@@ -506,8 +581,9 @@ function render() {
     traces: "Inspect model choices, policy evidence and SQL.",
     memory: "Compare prior shift definitions with knowledge search alone.",
   }[tab];
+  const modelLabel = data?.config?.model ? escape(data.config.model) : "Qwen3 4B";
   main.innerHTML =
-    `<div class="line"><div><h1>${title}</h1><p class="sub">${data.partial ? "Preview · " : ""}${tab === "memory" ? "Compare two Meko sessions on the same delivery data." : tab === "traces" ? "Inspect each policy choice, SQL query and checked result." : items.length + " delivery questions &nbsp;·&nbsp; 3 agents &nbsp;·&nbsp; Qwen3 4B"}</p></div>
+    `<div class="line"><div><h1>${title}</h1><p class="sub">${data.partial ? "Preview · " : ""}${tab === "memory" ? "Compare two Meko sessions, self-learning, policy updates, resume, and cross-tool sharing." : tab === "traces" ? "Inspect each policy choice, SQL query, artifact hash, and checked result." : items.length + " delivery questions &nbsp;·&nbsp; 3 agents &nbsp;·&nbsp; " + modelLabel + (data.manifestDigest ? " &nbsp;·&nbsp; SHA-256 " + data.manifestDigest.slice(0, 10) : "")}</p></div>
  <div class="actions"><button data-action="export">${icon("export")} Export CSV</button><button class="primary" data-action="run">${icon("play", 15)} ${local ? "Run analysis" : "Replay analysis"}</button></div></div>` +
     (tab === "overview" ? overview() : "") +
     (tab === "memory"
@@ -544,8 +620,8 @@ document.addEventListener("click", (e) => {
     case "about":
       show(
         "Data & privacy",
-        `<div class="info"><p>This demonstration uses synthetic orders. The public dashboard loads local assets and recorded results. It sets no cookies and uses no analytics or browser storage. ChatGPT Sites hosts the public replay.</p>
- <h3>Local execution</h3><p>Live runs call Ollama on your computer. Meko runs also persist synthetic prompts, decisions and token counts in the configured datapack. Manage these in <a href="https://cloud.mekodata.ai/">Meko Cloud</a>. Replay and CSV export run in this tab.</p><h3>Use and questions</h3><p>For evaluation only. Review the <a href="${repo}">repository</a> and contact the maintainer through <a href="${repo}/issues">GitHub issues</a>. Keep credentials and personal information out of public reports.</p></div>`,
+        `<div class="info"><p>This demonstration uses synthetic orders (900 orders, 2,269 item lines). The public dashboard loads local assets and recorded v2 results. It sets no cookies and uses no analytics or browser storage. Cloudflare Pages hosts the public replay.</p>
+ <h3>Local execution</h3><p>Live runs call your configured Ollama or OpenAI-compatible endpoint. Meko runs persist synthetic prompts, decisions, artifact hashes, and token counts in the configured datapack. Manage these in <a href="https://cloud.mekodata.ai/">Meko Cloud</a>. Replay and CSV export run in this tab.</p><h3>Evidence seal</h3><p>${data.manifestDigest ? "Manifest SHA-256: <code>" + escape(data.manifestDigest) + "</code>" : "Recorded replay."}</p><h3>Use and questions</h3><p>MIT licensed. Review the <a href="${repo}">repository</a> and contact maintainers through <a href="${repo}/issues">GitHub issues</a>.</p></div>`,
       );
       break;
     case "export":
@@ -604,8 +680,11 @@ async function boot() {
         .catch(() => null);
       local = env?.local && env.digest === data.config.digest;
       cloud = !!env?.cloud;
+      if (env?.llmModel) {
+        liveLabel = `Live · ${env.llmModel}`;
+      }
     }
-    $("#connection").textContent = local ? "Local runner" : "Recorded runs";
+    $("#connection").textContent = local ? "Local runner" : "Recorded replay";
     render();
   } catch (err) {
     console.error(err);
