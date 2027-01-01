@@ -11,11 +11,19 @@
     "start": "node src/server.js",
     "approve": "node scripts/approve.js",
     "measure": "node scripts/measure.js runs/comparison",
-    "summarize": "node scripts/summarize.js runs/comparison"
+    "summarize": "node scripts/summarize.js runs/comparison",
+    "probe": "node scripts/probe-meko.js",
+    "seed:pg": "node scripts/seed-pg.js",
+    "selflearn": "node scripts/selflearn.js",
+    "scale": "node scripts/scale.js",
+    "retract": "node scripts/retract-test.js",
+    "resume": "node scripts/resume-demo.js",
+    "crosstool": "node scripts/crosstool.js"
   },
   "type": "module",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "pg": "^8.23.1"
   },
   "private": true,
   "engines": {

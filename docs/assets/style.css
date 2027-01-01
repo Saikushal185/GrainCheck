@@ -711,6 +711,55 @@ pre {
 .spacer {
   height: 24px;
 }
+.v2panel {
+  padding: 22px 24px;
+  margin-top: 20px;
+}
+.miniGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.v2card {
+  padding: 20px;
+}
+.v2card h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.metricBig {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  margin: 12px 0 8px;
+  color: var(--ink);
+}
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+.barTrack {
+  flex: 1;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--edge);
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--green);
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--soft);
+  word-break: break-all;
+  margin-top: 8px;
+}
 .lab {
   padding: 25px;
   margin-top: 24px;
@@ -969,21 +1018,39 @@ pre {
   #github {
     padding-left: 9px;
   }
-  .tableWrap > table {
+  .list .tableWrap > table {
     min-width: 0;
   }
-  .tableWrap
+  .list
+    .tableWrap
     > table
     :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(6)) {
     display: none;
   }
-  .tableWrap > table :is(th, td):first-child {
+  .list .tableWrap > table :is(th, td):first-child {
     padding-left: 14px;
     width: auto;
   }
-  .tableWrap > table :is(th, td):nth-child(5) {
+  .list .tableWrap > table :is(th, td):nth-child(5) {
     text-align: right;
     padding-right: 14px;
+  }
+  .v2panel {
+    padding: 16px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .v2panel .line {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .v2panel .tableWrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .v2panel .tableWrap > table {
+    min-width: 620px;
   }
   td a {
     font-size: 12px;

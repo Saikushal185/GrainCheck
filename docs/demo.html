@@ -100,21 +100,29 @@
         ><a class="btn" href="media/demo.mp4" download>Download MP4</a>
       </div>
       <section class="info">
-        <h2>What the experiment shows</h2>
+        <h2>What the video and upgraded v2 benchmark show</h2>
         <p>
-          With Meko, three agents used 17,280 model tokens on 54 synthetic
-          delivery questions. They passed 50 before verification and 52 after.
-          Full history used 75,421 tokens and passed 38 before verification and
-          47 after. Keyword search used 17,291 tokens and passed 48 before
-          verification and 51 after.
+          The 81-second walkthrough above records the original v1 pilot run
+          (17,280 tokens, 52/54 checked passes). Our upgraded <strong>v2 benchmark</strong>
+          removes all query hints, adds a real BM25 baseline, runs on
+          <code>qwen3.5-4b</code> with governed two-stage Meko retrieval, and
+          uses <strong>24,371 tokens</strong> (<strong>70.5% fewer</strong> than
+          full history's 82,650) with <strong>53/54 passes</strong> and
+          <strong>18/18 shift aliases</strong> (vs 3/18 cold and 42/54 BM25).
         </p>
         <p>
-          For the 18 shift questions, restoring approved terminology raised
-          checked passes from 6 to 17. A local glossary also passed 17. Compare
-          both in the
+          With the same 6 shift glossary entries given to every method, scaling
+          from 6 to 60 realistic ops docs cut tokens by
+          <strong>93.3% (15.0× fewer: 40,430 → 2,692)</strong> at 6/6 accuracy.
+          Explore the
+          <a href="./">live replay dashboard</a>,
           <a
             href="https://github.com/Saikushal185/GrainCheck/blob/main/reports/BENCHMARK.md"
-            >results table</a
+            >v2 results table</a
+          >, and
+          <a
+            href="https://github.com/Saikushal185/GrainCheck/blob/main/presentation/GrainCheck-ContextCon-2027.pdf"
+            >9-slide presentation PDF</a
           >.
         </p>
       </section>
